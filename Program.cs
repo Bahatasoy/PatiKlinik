@@ -1,7 +1,11 @@
+using Microsoft.EntityFrameworkCore;
+using PatiKlinik.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<KlinikContext>(o =>
+    o.UseSqlite(builder.Configuration.GetConnectionString("Klinik")));
 
 var app = builder.Build();
 
