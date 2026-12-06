@@ -110,6 +110,43 @@ namespace PatiKlinik.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Hizmetler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Muayene",
+                            SureDakika = 20,
+                            Ucret = 500
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Aşı",
+                            SureDakika = 15,
+                            Ucret = 400
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Kısırlaştırma",
+                            SureDakika = 90,
+                            Ucret = 3000
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Diş Temizliği",
+                            SureDakika = 45,
+                            Ucret = 1500
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Tıraş ve Bakım",
+                            SureDakika = 60,
+                            Ucret = 800
+                        });
                 });
 
             modelBuilder.Entity("PatiKlinik.Models.Randevu", b =>
