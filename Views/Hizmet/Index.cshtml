@@ -1,0 +1,19 @@
+@model List<Hizmet>
+
+<h2>Hizmetlerimiz</h2>
+
+<table class="table">
+    <tr>
+        <th>Hizmet</th>
+        <th>Süre</th>
+        <th>Ücret</th>
+    </tr>
+    @foreach (var h in Model)
+    {
+        <tr>
+            <td>@h.Ad</td>
+            <td>@h.SureDakika dk</td>
+            <td>@h.Ucret TL</td>
+        </tr>
+    }
+</table>
