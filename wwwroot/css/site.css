@@ -29,3 +29,33 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* ana sayfadaki kapi tabelasi */
+.tabela {
+  max-width: 340px;
+  margin: 30px auto 0;
+  padding: 20px;
+  background: #2f2f2f;
+  color: #fff;
+  border: 6px solid #8b5a2b;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.tabela-ad {
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+}
+
+.tabela-durum {
+  margin: 12px 0;
+  padding: 6px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.acik { color: #7CFC00; border: 2px solid #7CFC00; }
+.kapali { color: #ff5c5c; border: 2px solid #ff5c5c; }
+
+.tabela table { width: 100%; }
+.tabela td { padding: 2px 0; text-align: left; }
+.tabela td:last-child { text-align: right; }
