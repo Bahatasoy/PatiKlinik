@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using PatiKlinik.Data;
+using PatiKlinik.Models;
 
 namespace PatiKlinik.Controllers;
 
@@ -16,5 +17,25 @@ public class HizmetController : Controller
     {
         var hizmetler = _db.Hizmetler.OrderBy(h => h.Ad).ToList();
         return View(hizmetler);
+    }
+
+    public IActionResult Ekle()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Ekle(Hizmet hizmet)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(hizmet);
+        }
+
+        _db.Hizmetler.Add(hizmet);
+        _db.SaveChanges();
+        TempData["Mesaj"] = hizmet.Ad + " eklendi.";
+        return RedirectToAction("Index");
     }
 }

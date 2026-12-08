@@ -5,6 +5,13 @@
 
 <h2>Hizmetlerimiz</h2>
 
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<a asp-action="Ekle" class="btn btn-primary mb-3">+ Yeni Hizmet</a>
+
 <table class="table">
     <tr>
         <th>Hizmet</th>
