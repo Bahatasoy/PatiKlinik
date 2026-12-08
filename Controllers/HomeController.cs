@@ -8,6 +8,9 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        // klinik pazar haric her gun 09:00 - 19:00 arasi acik
+        var simdi = DateTime.Now;
+        ViewBag.Acik = simdi.DayOfWeek != DayOfWeek.Sunday && simdi.Hour >= 9 && simdi.Hour < 19;
         return View();
     }
 
