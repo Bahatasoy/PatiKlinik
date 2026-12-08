@@ -1,15 +1,9 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* genel gorunum: krem kagit uzerine koyu yesil murekkep */
+body {
+  background: #f4efe3;
+  color: #24412f;
+  font-family: Georgia, serif;
+  margin-bottom: 60px;
 }
 
 html {
@@ -17,18 +11,31 @@ html {
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
+a { color: #8b5a2b; }
+
+.navbar {
+  background: #24412f !important;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.navbar a, .navbar .nav-link {
+  color: #f4efe3 !important;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h2 {
+  border-bottom: 2px dashed #24412f;
+  padding-bottom: 6px;
 }
+
+.table {
+  --bs-table-bg: transparent;
+  color: #24412f;
+}
+
+.btn-primary {
+  background: #24412f;
+  border-color: #24412f;
+}
+
 /* ana sayfadaki kapi tabelasi */
 .tabela {
   max-width: 340px;
