@@ -38,4 +38,20 @@ public class HizmetController : Controller
         TempData["Mesaj"] = hizmet.Ad + " eklendi.";
         return RedirectToAction("Index");
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Sil(int id)
+    {
+        var hizmet = _db.Hizmetler.Find(id);
+        if (hizmet == null)
+        {
+            return NotFound();
+        }
+
+        _db.Hizmetler.Remove(hizmet);
+        _db.SaveChanges();
+        TempData["Mesaj"] = hizmet.Ad + " silindi.";
+        return RedirectToAction("Index");
+    }
 }
