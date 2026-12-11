@@ -66,3 +66,28 @@ h2 {
 .tabela table { width: 100%; }
 .tabela td { padding: 2px 0; text-align: left; }
 .tabela td:last-child { text-align: right; }
+
+/* hekimler: kapidaki pirinc isimlik gibi */
+.isimlikler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.isimlik {
+  width: 250px;
+  padding: 14px;
+  background: linear-gradient(#e2c675, #b8913a);
+  color: #3b2a10;
+  border: 2px solid #7a5c1e;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.isimlik-ad {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.isimlik small { display: block; }

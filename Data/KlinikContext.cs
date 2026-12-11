@@ -23,5 +23,26 @@ public class KlinikContext : DbContext
             new Hizmet { Id = 4, Ad = "Diş Temizliği", SureDakika = 45, Ucret = 1500 },
             new Hizmet { Id = 5, Ad = "Tıraş ve Bakım", SureDakika = 60, Ucret = 800 }
         );
+
+        modelBuilder.Entity<Veteriner>().HasData(
+            new Veteriner { Id = 1, AdSoyad = "Elif Yalçın", Uzmanlik = "Küçük Hayvan", BaslamaSaati = 9, BitisSaati = 17 },
+            new Veteriner { Id = 2, AdSoyad = "Murat Kaya", Uzmanlik = "Cerrahi", BaslamaSaati = 10, BitisSaati = 19 },
+            new Veteriner { Id = 3, AdSoyad = "Selin Aksoy", Uzmanlik = "Egzotik", BaslamaSaati = 9, BitisSaati = 14 }
+        );
+
+        // hangi veteriner hangi hizmeti veriyor (coka-cok ara tablo)
+        modelBuilder.Entity<Veteriner>()
+            .HasMany(v => v.Hizmetler)
+            .WithMany(h => h.Veterinerler)
+            .UsingEntity(t => t.HasData(
+                new { VeterinerlerId = 1, HizmetlerId = 1 },
+                new { VeterinerlerId = 1, HizmetlerId = 2 },
+                new { VeterinerlerId = 1, HizmetlerId = 5 },
+                new { VeterinerlerId = 2, HizmetlerId = 1 },
+                new { VeterinerlerId = 2, HizmetlerId = 3 },
+                new { VeterinerlerId = 2, HizmetlerId = 4 },
+                new { VeterinerlerId = 3, HizmetlerId = 1 },
+                new { VeterinerlerId = 3, HizmetlerId = 2 }
+            ));
     }
 }
