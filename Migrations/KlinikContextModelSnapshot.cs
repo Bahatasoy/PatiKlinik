@@ -30,6 +30,48 @@ namespace PatiKlinik.Migrations
                     b.HasIndex("VeterinerlerId");
 
                     b.ToTable("HizmetVeteriner");
+
+                    b.HasData(
+                        new
+                        {
+                            HizmetlerId = 1,
+                            VeterinerlerId = 1
+                        },
+                        new
+                        {
+                            HizmetlerId = 2,
+                            VeterinerlerId = 1
+                        },
+                        new
+                        {
+                            HizmetlerId = 5,
+                            VeterinerlerId = 1
+                        },
+                        new
+                        {
+                            HizmetlerId = 1,
+                            VeterinerlerId = 2
+                        },
+                        new
+                        {
+                            HizmetlerId = 3,
+                            VeterinerlerId = 2
+                        },
+                        new
+                        {
+                            HizmetlerId = 4,
+                            VeterinerlerId = 2
+                        },
+                        new
+                        {
+                            HizmetlerId = 1,
+                            VeterinerlerId = 3
+                        },
+                        new
+                        {
+                            HizmetlerId = 2,
+                            VeterinerlerId = 3
+                        });
                 });
 
             modelBuilder.Entity("PatiKlinik.Models.AsiKaydi", b =>
@@ -214,6 +256,32 @@ namespace PatiKlinik.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Veterinerler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AdSoyad = "Elif Yalçın",
+                            BaslamaSaati = 9,
+                            BitisSaati = 17,
+                            Uzmanlik = "Küçük Hayvan"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AdSoyad = "Murat Kaya",
+                            BaslamaSaati = 10,
+                            BitisSaati = 19,
+                            Uzmanlik = "Cerrahi"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AdSoyad = "Selin Aksoy",
+                            BaslamaSaati = 9,
+                            BitisSaati = 14,
+                            Uzmanlik = "Egzotik"
+                        });
                 });
 
             modelBuilder.Entity("HizmetVeteriner", b =>

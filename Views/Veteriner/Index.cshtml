@@ -1,0 +1,23 @@
+@model List<Veteriner>
+@{
+    ViewData["Title"] = "Hekimlerimiz";
+}
+
+<h2>Hekimlerimiz</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<div class="isimlikler">
+    @foreach (var v in Model)
+    {
+        <div class="isimlik">
+            <div class="isimlik-ad">Vet. Hekim @v.AdSoyad</div>
+            <div>@v.Uzmanlik</div>
+            <small>@v.BaslamaSaati.ToString("00"):00 - @v.BitisSaati.ToString("00"):00</small>
+            <small>@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</small>
+        </div>
+    }
+</div>
