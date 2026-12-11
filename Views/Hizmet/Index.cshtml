@@ -17,6 +17,7 @@
         <th>Hizmet</th>
         <th>Süre</th>
         <th>Ücret</th>
+        <th></th>
     </tr>
     @foreach (var h in Model)
     {
@@ -24,6 +25,11 @@
             <td>@h.Ad</td>
             <td>@h.SureDakika dk</td>
             <td>@h.Ucret TL</td>
+            <td>
+                <form asp-action="Sil" asp-route-id="@h.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+                    <button class="btn btn-sm btn-outline-danger">Sil</button>
+                </form>
+            </td>
         </tr>
     }
 </table>
