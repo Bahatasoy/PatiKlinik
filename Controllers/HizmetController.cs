@@ -19,9 +19,20 @@ public class HizmetController : Controller
         return View(hizmetler);
     }
 
-    public IActionResult Ekle()
+    // ekleme ve duzenleme ayni form: id yoksa yeni, varsa duzenle
+    public IActionResult Ekle(int? id)
     {
-        return View();
+        if (id == null)
+        {
+            return View(new Hizmet());
+        }
+
+        var hizmet = _db.Hizmetler.Find(id);
+        if (hizmet == null)
+        {
+            return NotFound();
+        }
+        return View(hizmet);
     }
 
     [HttpPost]
@@ -33,9 +44,16 @@ public class HizmetController : Controller
             return View(hizmet);
         }
 
-        _db.Hizmetler.Add(hizmet);
+        if (hizmet.Id == 0)
+        {
+            _db.Hizmetler.Add(hizmet);
+        }
+        else
+        {
+            _db.Hizmetler.Update(hizmet);
+        }
         _db.SaveChanges();
-        TempData["Mesaj"] = hizmet.Ad + " eklendi.";
+        TempData["Mesaj"] = hizmet.Ad + " kaydedildi.";
         return RedirectToAction("Index");
     }
 

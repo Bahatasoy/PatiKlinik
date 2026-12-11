@@ -27,6 +27,7 @@
             <td>@h.Ucret TL</td>
             <td>
                 <form asp-action="Sil" asp-route-id="@h.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
+                    <a asp-action="Ekle" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
                     <button class="btn btn-sm btn-outline-danger">Sil</button>
                 </form>
             </td>

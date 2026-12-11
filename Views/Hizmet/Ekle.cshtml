@@ -1,11 +1,12 @@
 @model Hizmet
 @{
-    ViewData["Title"] = "Hizmet Ekle";
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Hizmet" : "Hizmeti Düzenle";
 }
 
-<h2>Yeni Hizmet</h2>
+<h2>@ViewData["Title"]</h2>
 
 <form asp-action="Ekle" method="post" style="max-width: 400px">
+    <input type="hidden" asp-for="Id" />
     <div class="mb-3">
         <label asp-for="Ad" class="form-label"></label>
         <input asp-for="Ad" class="form-control" />
