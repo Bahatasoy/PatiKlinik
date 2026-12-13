@@ -1,9 +1,9 @@
 # Pati Klinik - Veteriner Randevu ve Hasta Takip Sistemi
 
-Öğrenci No: 
-Ad Soyad: İbrahim Baha Atasoy
-Ders Grubu: 
-GitHub: https://github.com/Bahatasoy/PatiKlinik
+- Öğrenci No: G231210026
+- Ad Soyad: İbrahim Baha Atasoy
+- Ders Grubu: 2A
+- GitHub: https://github.com/Bahatasoy/PatiKlinik
 
 Web Programlama dersi proje ödevi (2026-2027 Güz).
 
