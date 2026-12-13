@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Models;
 
 namespace PatiKlinik.Data;
 
-public class KlinikContext : DbContext
+// IdentityDbContext: kullanici ve rol tablolarini da bizim veritabanina ekler
+public class KlinikContext : IdentityDbContext<IdentityUser>
 {
     public KlinikContext(DbContextOptions<KlinikContext> options) : base(options) { }
 
@@ -15,6 +18,8 @@ public class KlinikContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         // klinik ilk acildiginda hazir gelen hizmetler
         modelBuilder.Entity<Hizmet>().HasData(
             new Hizmet { Id = 1, Ad = "Muayene", SureDakika = 20, Ucret = 500 },
