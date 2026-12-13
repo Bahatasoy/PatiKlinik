@@ -27,6 +27,11 @@ builder.Services.ConfigureApplicationCookie(o =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    await Hazirlik.Calistir(scope.ServiceProvider, builder.Configuration["AdminEposta"]!);
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
