@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PatiKlinik.Data;
 using PatiKlinik.Models;
@@ -20,6 +21,7 @@ public class HizmetController : Controller
     }
 
     // ekleme ve duzenleme ayni form: id yoksa yeni, varsa duzenle
+    [Authorize(Roles = "Admin")]
     public IActionResult Ekle(int? id)
     {
         if (id == null)
@@ -37,6 +39,7 @@ public class HizmetController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public IActionResult Ekle(Hizmet hizmet)
     {
         if (!ModelState.IsValid)
@@ -59,6 +62,7 @@ public class HizmetController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public IActionResult Sil(int id)
     {
         var hizmet = _db.Hizmetler.Find(id);

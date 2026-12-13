@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
@@ -21,6 +22,7 @@ public class VeterinerController : Controller
         return View(veterinerler);
     }
 
+    [Authorize(Roles = "Admin")]
     public IActionResult Ekle()
     {
         ViewBag.Hizmetler = _db.Hizmetler.ToList();
@@ -29,6 +31,7 @@ public class VeterinerController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public IActionResult Ekle(Veteriner veteriner, List<int> hizmetIdler)
     {
         if (veteriner.BitisSaati <= veteriner.BaslamaSaati)

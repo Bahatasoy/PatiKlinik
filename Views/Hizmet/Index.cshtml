@@ -10,7 +10,10 @@
     <div class="alert alert-success">@TempData["Mesaj"]</div>
 }
 
-<a asp-action="Ekle" class="btn btn-primary mb-3">+ Yeni Hizmet</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Ekle" class="btn btn-primary mb-3">+ Yeni Hizmet</a>
+}
 
 <table class="table">
     <tr>
@@ -26,10 +29,13 @@
             <td>@h.SureDakika dk</td>
             <td>@h.Ucret TL</td>
             <td>
+                @if (User.IsInRole("Admin"))
+                {
                 <form asp-action="Sil" asp-route-id="@h.Id" method="post" onsubmit="return confirm('Silinsin mi?')">
                     <a asp-action="Ekle" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
                     <button class="btn btn-sm btn-outline-danger">Sil</button>
                 </form>
+                }
             </td>
         </tr>
     }
