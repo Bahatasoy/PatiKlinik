@@ -1,0 +1,51 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Dosya" : "Dosyayı Düzenle";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Ekle" method="post" style="max-width: 400px">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Tur" class="form-label"></label>
+        <select asp-for="Tur" class="form-select">
+            <option value="">-- seçin --</option>
+            <option>Kedi</option>
+            <option>Köpek</option>
+            <option>Kuş</option>
+            <option>Tavşan</option>
+            <option>Sürüngen</option>
+            <option>Diğer</option>
+        </select>
+        <span asp-validation-for="Tur" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Irk" class="form-label"></label>
+        <input asp-for="Irk" class="form-control" />
+        <span asp-validation-for="Irk" class="text-danger"></span>
+    </div>
+    <div class="row mb-3">
+        <div class="col">
+            <label asp-for="DogumTarihi" class="form-label"></label>
+            <input asp-for="DogumTarihi" class="form-control" />
+            <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+        </div>
+        <div class="col">
+            <label asp-for="Kilo" class="form-label"></label>
+            <input asp-for="Kilo" class="form-control" step="0.1" />
+            <span asp-validation-for="Kilo" class="text-danger"></span>
+        </div>
+    </div>
+    <button class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

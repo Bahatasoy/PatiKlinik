@@ -1,0 +1,36 @@
+@model List<EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+}
+
+<h2>Hayvanlarım</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<a asp-action="Ekle" class="btn btn-primary mb-3">+ Yeni Dosya Aç</a>
+
+@if (Model.Count == 0)
+{
+    <p>Henüz kayıtlı hayvanınız yok.</p>
+}
+
+<div class="dosyalar">
+    @foreach (var h in Model)
+    {
+        <div class="dosya">
+            <div class="dosya-sekme">@h.Ad</div>
+            <div class="dosya-ic">
+                <div>Dosya No: @h.Id.ToString("0000")</div>
+                <div>@h.Tur / @h.Irk</div>
+                <div>@((DateTime.Today - h.DogumTarihi).Days / 365) yaşında, @h.Kilo kg</div>
+                <form asp-action="Sil" asp-route-id="@h.Id" method="post" class="mt-2" onsubmit="return confirm('Dosya silinsin mi?')">
+                    <a asp-action="Ekle" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <button class="btn btn-sm btn-outline-danger">Sil</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

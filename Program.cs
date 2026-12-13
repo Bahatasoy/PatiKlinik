@@ -1,6 +1,10 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
+
+// ondalik sayilar (4.5 kg gibi) her bilgisayarda nokta ile okunsun
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 

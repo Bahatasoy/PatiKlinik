@@ -110,3 +110,29 @@ h2 {
   text-align: center;
   letter-spacing: 2px;
 }
+
+/* hayvanlar: dolaptaki sekmeli hasta dosyasi */
+.dosyalar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dosya { width: 240px; }
+
+.dosya-sekme {
+  display: inline-block;
+  padding: 4px 14px;
+  background: #e8c98a;
+  border: 1px solid #a8864a;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  font-weight: bold;
+}
+
+.dosya-ic {
+  padding: 12px;
+  background: #e8c98a;
+  border: 1px solid #a8864a;
+  border-radius: 0 6px 6px 6px;
+}
