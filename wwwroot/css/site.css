@@ -91,3 +91,22 @@ h2 {
 }
 
 .isimlik small { display: block; }
+
+/* giris ve kayit: hasta kabul fisi */
+.fis {
+  max-width: 380px;
+  margin: 30px auto;
+  padding: 0 20px 20px;
+  background: #fff;
+  border: 1px solid #24412f;
+  box-shadow: 4px 4px 0 #24412f;
+}
+
+.fis-ust {
+  margin: 0 -20px 16px;
+  padding: 8px;
+  background: #24412f;
+  color: #f4efe3;
+  text-align: center;
+  letter-spacing: 2px;
+}
