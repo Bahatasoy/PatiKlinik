@@ -6,13 +6,13 @@ namespace PatiKlinik.Controllers;
 
 public class HesapController : Controller
 {
-    private readonly UserManager<IdentityUser> _kullanicilar;
-    private readonly SignInManager<IdentityUser> _giris;
+    private readonly UserManager<IdentityUser> _uyeYon;
+    private readonly SignInManager<IdentityUser> _oturum;
 
-    public HesapController(UserManager<IdentityUser> kullanicilar, SignInManager<IdentityUser> giris)
+    public HesapController(UserManager<IdentityUser> uyeYon, SignInManager<IdentityUser> oturum)
     {
-        _kullanicilar = kullanicilar;
-        _giris = giris;
+        _uyeYon = uyeYon;
+        _oturum = oturum;
     }
 
     public IActionResult Giris()
@@ -22,18 +22,18 @@ public class HesapController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Giris(HesapGirdisi girdi)
+    public async Task<IActionResult> Giris(HesapGirdisi frm)
     {
         if (!ModelState.IsValid)
         {
-            return View(girdi);
+            return View(frm);
         }
 
-        var sonuc = await _giris.PasswordSignInAsync(girdi.Eposta, girdi.Sifre, false, false);
-        if (!sonuc.Succeeded)
+        var cvp = await _oturum.PasswordSignInAsync(frm.Eposta, frm.Sifre, false, false);
+        if (!cvp.Succeeded)
         {
             ModelState.AddModelError("", "E-posta ya da şifre yanlış");
-            return View(girdi);
+            return View(frm);
         }
         return RedirectToAction("Index", "Home");
     }
@@ -45,24 +45,24 @@ public class HesapController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Kayit(HesapGirdisi girdi)
+    public async Task<IActionResult> Kayit(HesapGirdisi frm)
     {
         if (!ModelState.IsValid)
         {
-            return View(girdi);
+            return View(frm);
         }
 
-        var kullanici = new IdentityUser { UserName = girdi.Eposta, Email = girdi.Eposta };
-        var sonuc = await _kullanicilar.CreateAsync(kullanici, girdi.Sifre);
-        if (!sonuc.Succeeded)
+        var yeniUye = new IdentityUser { UserName = frm.Eposta, Email = frm.Eposta };
+        var cvp = await _uyeYon.CreateAsync(yeniUye, frm.Sifre);
+        if (!cvp.Succeeded)
         {
             ModelState.AddModelError("", "Bu e-posta ile kayıt olunamadı (daha önce alınmış olabilir)");
-            return View(girdi);
+            return View(frm);
         }
 
         // kendi kaydolan herkes "Uye" olur
-        await _kullanicilar.AddToRoleAsync(kullanici, "Uye");
-        await _giris.SignInAsync(kullanici, false);
+        await _uyeYon.AddToRoleAsync(yeniUye, "Uye");
+        await _oturum.SignInAsync(yeniUye, false);
         return RedirectToAction("Index", "Home");
     }
 
@@ -70,7 +70,7 @@ public class HesapController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cikis()
     {
-        await _giris.SignOutAsync();
+        await _oturum.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
 

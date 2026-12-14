@@ -1,7 +1,7 @@
 @model Veteriner
 @{
     ViewData["Title"] = "Yeni Hekim";
-    List<Hizmet> hizmetler = ViewBag.Hizmetler;
+    List<Hizmet> tumHizmetler = ViewBag.Hizmetler;
 }
 
 <h2>Yeni Hekim</h2>
@@ -39,11 +39,11 @@
     </div>
 
     <p class="mb-1">Verebildiği hizmetler</p>
-    @foreach (var h in hizmetler)
+    @foreach (var hz in tumHizmetler)
     {
         <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="hizmetIdler" value="@h.Id" id="h@(h.Id)" />
-            <label class="form-check-label" for="h@(h.Id)">@h.Ad</label>
+            <input class="form-check-input" type="checkbox" name="secilenler" value="@hz.Id" id="hz@(hz.Id)" />
+            <label class="form-check-label" for="hz@(hz.Id)">@hz.Ad</label>
         </div>
     }
 

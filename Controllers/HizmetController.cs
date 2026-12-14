@@ -7,17 +7,17 @@ namespace PatiKlinik.Controllers;
 
 public class HizmetController : Controller
 {
-    private readonly KlinikContext _db;
+    private readonly KlinikContext _vt;
 
-    public HizmetController(KlinikContext db)
+    public HizmetController(KlinikContext vt)
     {
-        _db = db;
+        _vt = vt;
     }
 
     public IActionResult Index()
     {
-        var hizmetler = _db.Hizmetler.OrderBy(h => h.Ad).ToList();
-        return View(hizmetler);
+        var liste = _vt.Hizmetler.OrderBy(h => h.Ad).ToList();
+        return View(liste);
     }
 
     // ekleme ve duzenleme ayni form: id yoksa yeni, varsa duzenle
@@ -29,34 +29,34 @@ public class HizmetController : Controller
             return View(new Hizmet());
         }
 
-        var hizmet = _db.Hizmetler.Find(id);
-        if (hizmet == null)
+        var hz = _vt.Hizmetler.Find(id);
+        if (hz == null)
         {
             return NotFound();
         }
-        return View(hizmet);
+        return View(hz);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
-    public IActionResult Ekle(Hizmet hizmet)
+    public IActionResult Ekle(Hizmet hz)
     {
         if (!ModelState.IsValid)
         {
-            return View(hizmet);
+            return View(hz);
         }
 
-        if (hizmet.Id == 0)
+        if (hz.Id == 0)
         {
-            _db.Hizmetler.Add(hizmet);
+            _vt.Hizmetler.Add(hz);
         }
         else
         {
-            _db.Hizmetler.Update(hizmet);
+            _vt.Hizmetler.Update(hz);
         }
-        _db.SaveChanges();
-        TempData["Mesaj"] = hizmet.Ad + " kaydedildi.";
+        _vt.SaveChanges();
+        TempData["Mesaj"] = hz.Ad + " kaydedildi.";
         return RedirectToAction("Index");
     }
 
@@ -65,15 +65,15 @@ public class HizmetController : Controller
     [Authorize(Roles = "Admin")]
     public IActionResult Sil(int id)
     {
-        var hizmet = _db.Hizmetler.Find(id);
-        if (hizmet == null)
+        var hz = _vt.Hizmetler.Find(id);
+        if (hz == null)
         {
             return NotFound();
         }
 
-        _db.Hizmetler.Remove(hizmet);
-        _db.SaveChanges();
-        TempData["Mesaj"] = hizmet.Ad + " silindi.";
+        _vt.Hizmetler.Remove(hz);
+        _vt.SaveChanges();
+        TempData["Mesaj"] = hz.Ad + " silindi.";
         return RedirectToAction("Index");
     }
 }

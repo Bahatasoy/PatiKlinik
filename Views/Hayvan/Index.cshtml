@@ -18,16 +18,16 @@
 }
 
 <div class="dosyalar">
-    @foreach (var h in Model)
+    @foreach (var p in Model)
     {
         <div class="dosya">
-            <div class="dosya-sekme">@h.Ad</div>
+            <div class="dosya-sekme">@p.Ad</div>
             <div class="dosya-ic">
-                <div>Dosya No: @h.Id.ToString("0000")</div>
-                <div>@h.Tur / @h.Irk</div>
-                <div>@((DateTime.Today - h.DogumTarihi).Days / 365) yaşında, @h.Kilo kg</div>
-                <form asp-action="Sil" asp-route-id="@h.Id" method="post" class="mt-2" onsubmit="return confirm('Dosya silinsin mi?')">
-                    <a asp-action="Ekle" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                <div>Dosya No: @p.Id.ToString("0000")</div>
+                <div>@p.Tur / @p.Irk</div>
+                <div>@((DateTime.Today - p.DogumTarihi).Days / 365) yaşında, @p.Kilo kg</div>
+                <form asp-action="Sil" asp-route-id="@p.Id" method="post" class="mt-2" onsubmit="return confirm('Dosya silinsin mi?')">
+                    <a asp-action="Ekle" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
                     <button class="btn btn-sm btn-outline-danger">Sil</button>
                 </form>
             </div>

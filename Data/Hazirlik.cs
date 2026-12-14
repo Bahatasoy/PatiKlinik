@@ -6,26 +6,26 @@ namespace PatiKlinik.Data;
 // site her acildiginda calisir: veritabani, roller ve admin hesabi hazir mi bakar
 public static class Hazirlik
 {
-    public static async Task Calistir(IServiceProvider servisler, string adminEposta)
+    public static async Task Calistir(IServiceProvider sp, string adminMail)
     {
         // veritabani yoksa migration'larla olusturur
-        servisler.GetRequiredService<KlinikContext>().Database.Migrate();
+        sp.GetRequiredService<KlinikContext>().Database.Migrate();
 
-        var roller = servisler.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var rol in new[] { "Admin", "Veteriner", "Uye" })
+        var rolYon = sp.GetRequiredService<RoleManager<IdentityRole>>();
+        foreach (var r in new[] { "Admin", "Veteriner", "Uye" })
         {
-            if (!await roller.RoleExistsAsync(rol))
+            if (!await rolYon.RoleExistsAsync(r))
             {
-                await roller.CreateAsync(new IdentityRole(rol));
+                await rolYon.CreateAsync(new IdentityRole(r));
             }
         }
 
-        var kullanicilar = servisler.GetRequiredService<UserManager<IdentityUser>>();
-        if (await kullanicilar.FindByEmailAsync(adminEposta) == null)
+        var uyeYon = sp.GetRequiredService<UserManager<IdentityUser>>();
+        if (await uyeYon.FindByEmailAsync(adminMail) == null)
         {
-            var admin = new IdentityUser { UserName = adminEposta, Email = adminEposta };
-            await kullanicilar.CreateAsync(admin, "sau");
-            await kullanicilar.AddToRoleAsync(admin, "Admin");
+            var yonetici = new IdentityUser { UserName = adminMail, Email = adminMail };
+            await uyeYon.CreateAsync(yonetici, "sau");
+            await uyeYon.AddToRoleAsync(yonetici, "Admin");
         }
     }
 }

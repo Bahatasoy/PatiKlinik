@@ -8,52 +8,52 @@ namespace PatiKlinik.Controllers;
 
 public class VeterinerController : Controller
 {
-    private readonly KlinikContext _db;
+    private readonly KlinikContext _vt;
 
-    public VeterinerController(KlinikContext db)
+    public VeterinerController(KlinikContext vt)
     {
-        _db = db;
+        _vt = vt;
     }
 
     public IActionResult Index()
     {
         // Include: hekimin hizmetlerini de birlikte getir
-        var veterinerler = _db.Veterinerler.Include(v => v.Hizmetler).ToList();
-        return View(veterinerler);
+        var doktorlar = _vt.Veterinerler.Include(d => d.Hizmetler).ToList();
+        return View(doktorlar);
     }
 
     [Authorize(Roles = "Admin")]
     public IActionResult Ekle()
     {
-        ViewBag.Hizmetler = _db.Hizmetler.ToList();
+        ViewBag.Hizmetler = _vt.Hizmetler.ToList();
         return View(new Veteriner { BaslamaSaati = 9, BitisSaati = 17 });
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
-    public IActionResult Ekle(Veteriner veteriner, List<int> hizmetIdler)
+    public IActionResult Ekle(Veteriner doktor, List<int> secilenler)
     {
-        if (veteriner.BitisSaati <= veteriner.BaslamaSaati)
+        if (doktor.BitisSaati <= doktor.BaslamaSaati)
         {
             ModelState.AddModelError("BitisSaati", "Bitiş saati başlamadan sonra olmalı");
         }
-        if (hizmetIdler.Count == 0)
+        if (secilenler.Count == 0)
         {
             ModelState.AddModelError("", "En az bir hizmet seçin");
         }
 
         if (!ModelState.IsValid)
         {
-            ViewBag.Hizmetler = _db.Hizmetler.ToList();
-            return View(veteriner);
+            ViewBag.Hizmetler = _vt.Hizmetler.ToList();
+            return View(doktor);
         }
 
         // secilen kutucuklarin id'lerinden hizmetleri bul
-        veteriner.Hizmetler = _db.Hizmetler.Where(h => hizmetIdler.Contains(h.Id)).ToList();
-        _db.Veterinerler.Add(veteriner);
-        _db.SaveChanges();
-        TempData["Mesaj"] = veteriner.AdSoyad + " eklendi.";
+        doktor.Hizmetler = _vt.Hizmetler.Where(x => secilenler.Contains(x.Id)).ToList();
+        _vt.Veterinerler.Add(doktor);
+        _vt.SaveChanges();
+        TempData["Mesaj"] = doktor.AdSoyad + " eklendi.";
         return RedirectToAction("Index");
     }
 }

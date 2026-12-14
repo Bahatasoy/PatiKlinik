@@ -9,31 +9,31 @@ CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<KlinikContext>(o =>
-    o.UseSqlite(builder.Configuration.GetConnectionString("Klinik")));
+builder.Services.AddDbContext<KlinikContext>(ayar =>
+    ayar.UseSqlite(builder.Configuration.GetConnectionString("Klinik")));
 
 // uyelik sistemi. admin sifresi "sau" oldugu icin sifre kurallarini gevsettik
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(o =>
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
     {
-        o.Password.RequiredLength = 3;
-        o.Password.RequireDigit = false;
-        o.Password.RequireLowercase = false;
-        o.Password.RequireUppercase = false;
-        o.Password.RequireNonAlphanumeric = false;
+        ayar.Password.RequiredLength = 3;
+        ayar.Password.RequireDigit = false;
+        ayar.Password.RequireLowercase = false;
+        ayar.Password.RequireUppercase = false;
+        ayar.Password.RequireNonAlphanumeric = false;
     })
     .AddEntityFrameworkStores<KlinikContext>();
 
-builder.Services.ConfigureApplicationCookie(o =>
+builder.Services.ConfigureApplicationCookie(ayar =>
 {
-    o.LoginPath = "/Hesap/Giris";
-    o.AccessDeniedPath = "/Hesap/Yetkisiz";
+    ayar.LoginPath = "/Hesap/Giris";
+    ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
 });
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
+using (var kapsam = app.Services.CreateScope())
 {
-    await Hazirlik.Calistir(scope.ServiceProvider, builder.Configuration["AdminEposta"]!);
+    await Hazirlik.Calistir(kapsam.ServiceProvider, builder.Configuration["AdminEposta"]!);
 }
 
 if (!app.Environment.IsDevelopment())

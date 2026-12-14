@@ -11,20 +11,20 @@ namespace PatiKlinik.Controllers;
 [Authorize]
 public class HayvanController : Controller
 {
-    private readonly KlinikContext _db;
+    private readonly KlinikContext _vt;
 
-    public HayvanController(KlinikContext db)
+    public HayvanController(KlinikContext vt)
     {
-        _db = db;
+        _vt = vt;
     }
 
     // giris yapan kullanicinin id'si
-    private string BenimId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     public IActionResult Index()
     {
-        var hayvanlar = _db.EvcilHayvanlar.Where(h => h.SahipId == BenimId).ToList();
-        return View(hayvanlar);
+        var dosyalarim = _vt.EvcilHayvanlar.Where(p => p.SahipId == Kimim).ToList();
+        return View(dosyalarim);
     }
 
     public IActionResult Ekle(int? id)
@@ -34,43 +34,43 @@ public class HayvanController : Controller
             return View(new EvcilHayvan());
         }
 
-        var hayvan = _db.EvcilHayvanlar.FirstOrDefault(h => h.Id == id && h.SahipId == BenimId);
-        if (hayvan == null)
+        var pati = _vt.EvcilHayvanlar.FirstOrDefault(p => p.Id == id && p.SahipId == Kimim);
+        if (pati == null)
         {
             return NotFound();
         }
-        return View(hayvan);
+        return View(pati);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Ekle(EvcilHayvan hayvan)
+    public IActionResult Ekle(EvcilHayvan pati)
     {
-        if (hayvan.DogumTarihi > DateTime.Today)
+        if (pati.DogumTarihi > DateTime.Today)
         {
             ModelState.AddModelError("DogumTarihi", "Doğum tarihi ileri bir tarih olamaz");
         }
         if (!ModelState.IsValid)
         {
-            return View(hayvan);
+            return View(pati);
         }
 
-        hayvan.SahipId = BenimId;
-        if (hayvan.Id == 0)
+        pati.SahipId = Kimim;
+        if (pati.Id == 0)
         {
-            _db.EvcilHayvanlar.Add(hayvan);
+            _vt.EvcilHayvanlar.Add(pati);
         }
         else
         {
             // baskasinin hayvanini duzenlemeye calisiyorsa durdur
-            if (!_db.EvcilHayvanlar.Any(h => h.Id == hayvan.Id && h.SahipId == BenimId))
+            if (!_vt.EvcilHayvanlar.Any(p => p.Id == pati.Id && p.SahipId == Kimim))
             {
                 return NotFound();
             }
-            _db.EvcilHayvanlar.Update(hayvan);
+            _vt.EvcilHayvanlar.Update(pati);
         }
-        _db.SaveChanges();
-        TempData["Mesaj"] = hayvan.Ad + " kaydedildi.";
+        _vt.SaveChanges();
+        TempData["Mesaj"] = pati.Ad + " kaydedildi.";
         return RedirectToAction("Index");
     }
 
@@ -78,15 +78,15 @@ public class HayvanController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Sil(int id)
     {
-        var hayvan = _db.EvcilHayvanlar.FirstOrDefault(h => h.Id == id && h.SahipId == BenimId);
-        if (hayvan == null)
+        var pati = _vt.EvcilHayvanlar.FirstOrDefault(p => p.Id == id && p.SahipId == Kimim);
+        if (pati == null)
         {
             return NotFound();
         }
 
-        _db.EvcilHayvanlar.Remove(hayvan);
-        _db.SaveChanges();
-        TempData["Mesaj"] = hayvan.Ad + " silindi.";
+        _vt.EvcilHayvanlar.Remove(pati);
+        _vt.SaveChanges();
+        TempData["Mesaj"] = pati.Ad + " silindi.";
         return RedirectToAction("Index");
     }
 }
