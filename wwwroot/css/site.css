@@ -136,3 +136,39 @@ h2 {
   border: 1px solid #a8864a;
   border-radius: 0 6px 6px 6px;
 }
+
+/* asi karnesi: kagit karne ve murekkep muhurleri */
+.karne {
+  max-width: 700px;
+  background: #fffdf6;
+  border: 2px solid #24412f;
+}
+
+.karne-baslik {
+  padding: 10px;
+  background: #24412f;
+  color: #f4efe3;
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 4px;
+}
+
+.karne-baslik small {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.muhur {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 2px solid;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transform: rotate(-4deg);
+}
+
+.gecikti { color: #c0392b; }
+.bekliyor { color: #b9770e; }
+.tamam { color: #1e8449; }
