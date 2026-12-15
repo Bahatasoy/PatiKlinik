@@ -172,3 +172,15 @@ h2 {
 .gecikti { color: #c0392b; }
 .bekliyor { color: #b9770e; }
 .tamam { color: #1e8449; }
+
+.karne-ekle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  padding: 10px;
+  border-top: 2px dashed #24412f;
+}
+
+.karne-ekle > input { flex: 1; min-width: 140px; }
+.karne-ekle label { font-size: 0.8rem; }

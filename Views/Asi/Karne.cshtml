@@ -3,6 +3,15 @@
     ViewData["Title"] = Model.Ad + " - Aşı Karnesi";
 }
 
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
 <div class="karne">
     <div class="karne-baslik">
         AŞI KARNESİ
@@ -14,6 +23,7 @@
             <th>Aşı</th>
             <th>Yapıldı</th>
             <th>Sonraki Doz</th>
+            <th></th>
             <th></th>
         </tr>
         @foreach (var a in Model.Asilar.OrderByDescending(x => x.YapildigiTarih))
@@ -40,6 +50,11 @@
                         <span class="muhur tamam">TAMAM</span>
                     }
                 </td>
+                <td>
+                    <form asp-action="Sil" asp-route-id="@a.Id" method="post" onsubmit="return confirm('Bu aşı karneden silinsin mi?')">
+                        <button class="btn btn-sm btn-link text-danger p-0">sil</button>
+                    </form>
+                </td>
             </tr>
         }
     </table>
@@ -48,6 +63,23 @@
     {
         <p class="text-center my-3">Karnede henüz aşı yok.</p>
     }
+
+    <!-- karneye yeni satir -->
+    <form asp-action="Ekle" method="post" class="karne-ekle">
+        <input type="hidden" name="EvcilHayvanId" value="@Model.Id" />
+        <input name="AsiAdi" list="asiOnerileri" placeholder="Aşı adı" class="form-control" required />
+        <datalist id="asiOnerileri">
+            <option>Kuduz</option>
+            <option>Karma</option>
+            <option>Lösemi</option>
+            <option>Bronşin</option>
+            <option>İç Parazit</option>
+            <option>Dış Parazit</option>
+        </datalist>
+        <label>Yapıldı <input type="date" name="YapildigiTarih" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required /></label>
+        <label>Sonraki doz <input type="date" name="SonrakiDozTarihi" class="form-control" /></label>
+        <button class="btn btn-primary">Karneye İşle</button>
+    </form>
 </div>
 
 <p class="mt-3"><a asp-controller="Hayvan" asp-action="Index">&larr; Hayvanlarıma dön</a></p>
