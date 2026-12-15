@@ -184,3 +184,6 @@ h2 {
 
 .karne-ekle > input { flex: 1; min-width: 140px; }
 .karne-ekle label { font-size: 0.8rem; }
+
+.dosya { position: relative; }
+.dosya-uyari { position: absolute; top: 34px; right: 6px; background: #fffdf6; }

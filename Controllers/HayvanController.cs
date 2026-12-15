@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
 using PatiKlinik.Models;
 
@@ -23,7 +24,7 @@ public class HayvanController : Controller
 
     public IActionResult Index()
     {
-        var dosyalarim = _vt.EvcilHayvanlar.Where(p => p.SahipId == Kimim).ToList();
+        var dosyalarim = _vt.EvcilHayvanlar.Include(p => p.Asilar).Where(p => p.SahipId == Kimim).ToList();
         return View(dosyalarim);
     }
 

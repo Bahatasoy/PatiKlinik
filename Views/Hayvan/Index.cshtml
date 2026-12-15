@@ -22,6 +22,10 @@
     {
         <div class="dosya">
             <div class="dosya-sekme">@p.Ad</div>
+            @if (p.Asilar.Any(a => a.SonrakiDozTarihi < DateTime.Today))
+            {
+                <span class="muhur gecikti dosya-uyari">AŞISI GECİKTİ</span>
+            }
             <div class="dosya-ic">
                 <div>Dosya No: @p.Id.ToString("0000")</div>
                 <div>@p.Tur / @p.Irk</div>
