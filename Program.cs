@@ -27,6 +27,10 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
 // randevu kurallari tek yerde: MVC, API ve MCP ayni servisi kullanir
 builder.Services.AddScoped<RandevuServisi>();
 
+// MCP sunucusu: Mcp/KlinikAraclari.cs icindeki araclari /mcp adresinde yayinlar
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMcpServer().WithHttpTransport().WithToolsFromAssembly();
+
 builder.Services.ConfigureApplicationCookie(ayar =>
 {
     ayar.LoginPath = "/Hesap/Giris";
@@ -68,6 +72,8 @@ app.Use(BasicGiris.Kontrol);
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapMcp("/mcp").RequireAuthorization();
 
 app.MapControllerRoute(
     name: "default",
