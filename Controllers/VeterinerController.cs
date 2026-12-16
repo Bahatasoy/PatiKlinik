@@ -32,7 +32,7 @@ public class VeterinerController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
-    public IActionResult Ekle(Veteriner doktor, List<int> secilenler)
+    public IActionResult Ekle([Bind("AdSoyad,Uzmanlik,BaslamaSaati,BitisSaati")] Veteriner doktor, List<int> secilenler)
     {
         if (doktor.BitisSaati <= doktor.BaslamaSaati)
         {

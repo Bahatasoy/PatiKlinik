@@ -37,7 +37,7 @@ public class AsiController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Ekle(AsiKaydi yeni)
+    public IActionResult Ekle([Bind("Id,AsiAdi,YapildigiTarih,SonrakiDozTarihi,EvcilHayvanId")] AsiKaydi yeni)
     {
         // once hayvan gercekten bu kullanicinin mi
         bool benimMi = _vt.EvcilHayvanlar.Any(e => e.Id == yeni.EvcilHayvanId && e.SahipId == Kimim);

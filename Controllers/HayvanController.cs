@@ -45,7 +45,8 @@ public class HayvanController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Ekle(EvcilHayvan pati)
+    // Bind: formdan sadece bu alanlar alinir, biri gizlice Asilar ya da SahipId gonderse bile dikkate alinmaz
+    public IActionResult Ekle([Bind("Id,Ad,Tur,Irk,DogumTarihi,Kilo")] EvcilHayvan pati)
     {
         if (pati.DogumTarihi > DateTime.Today)
         {

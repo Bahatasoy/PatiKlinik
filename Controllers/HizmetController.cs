@@ -40,7 +40,7 @@ public class HizmetController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
-    public IActionResult Ekle(Hizmet hz)
+    public IActionResult Ekle([Bind("Id,Ad,SureDakika,Ucret")] Hizmet hz)
     {
         if (!ModelState.IsValid)
         {
