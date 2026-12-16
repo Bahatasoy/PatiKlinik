@@ -44,10 +44,10 @@ public class RandevuController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Al(int hayvanId, int veterinerId, int hizmetId, DateTime baslangic)
     {
-        var hata = _servis.Olustur(hayvanId, veterinerId, hizmetId, baslangic, Kimim);
-        if (hata != null)
+        var sonuc = _servis.Olustur(hayvanId, veterinerId, hizmetId, baslangic, Kimim);
+        if (sonuc.Hata != null)
         {
-            TempData["Hata"] = hata;
+            TempData["Hata"] = sonuc.Hata;
             return RedirectToAction("Al", new { hizmetId, veterinerId, gun = baslangic.ToString("yyyy-MM-dd") });
         }
 

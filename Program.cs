@@ -31,6 +31,20 @@ builder.Services.ConfigureApplicationCookie(ayar =>
 {
     ayar.LoginPath = "/Hesap/Giris";
     ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
+
+    // API ve MCP giris sayfasina yonlendirilmez, 401 / 403 doner
+    ayar.Events.OnRedirectToLogin = c =>
+    {
+        if (ApiMi(c.Request)) c.Response.StatusCode = 401;
+        else c.Response.Redirect(c.RedirectUri);
+        return Task.CompletedTask;
+    };
+    ayar.Events.OnRedirectToAccessDenied = c =>
+    {
+        if (ApiMi(c.Request)) c.Response.StatusCode = 403;
+        else c.Response.Redirect(c.RedirectUri);
+        return Task.CompletedTask;
+    };
 });
 
 var app = builder.Build();
@@ -50,6 +64,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthentication();
+app.Use(BasicGiris.Kontrol);
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -60,3 +75,6 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+
+static bool ApiMi(HttpRequest istek) =>
+    istek.Path.StartsWithSegments("/api") || istek.Path.StartsWithSegments("/mcp");

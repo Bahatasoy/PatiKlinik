@@ -61,21 +61,21 @@ public class RandevuServisi
         return uygunlar;
     }
 
-    // "Bekliyor" durumunda randevu acar. olmazsa sebebini doner, olursa null
-    public string? Olustur(int hayvanId, int veterinerId, int hizmetId, DateTime bas, string sahipId)
+    // "Bekliyor" durumunda randevu acar. olmazsa Hata dolu, olursa Kayit dolu doner
+    public (string? Hata, Randevu? Kayit) Olustur(int hayvanId, int veterinerId, int hizmetId, DateTime bas, string sahipId)
     {
         var pati = _vt.EvcilHayvanlar.FirstOrDefault(p => p.Id == hayvanId && p.SahipId == sahipId);
         var dr = _vt.Veterinerler.Include(x => x.Hizmetler).FirstOrDefault(x => x.Id == veterinerId);
         var hz = _vt.Hizmetler.Find(hizmetId);
-        if (pati == null) return "Hayvan bulunamadı.";
-        if (dr == null) return "Hekim bulunamadı.";
-        if (hz == null) return "Hizmet bulunamadı.";
+        if (pati == null) return ("Hayvan bulunamadı.", null);
+        if (dr == null) return ("Hekim bulunamadı.", null);
+        if (hz == null) return ("Hizmet bulunamadı.", null);
 
         var sorun = Sorun(dr, hz, bas);
         if (sorun != null)
-            return sorun;
+            return (sorun, null);
 
-        _vt.Randevular.Add(new Randevu
+        var yeni = new Randevu
         {
             EvcilHayvanId = pati.Id,
             VeterinerId = dr.Id,
@@ -84,8 +84,9 @@ public class RandevuServisi
             SureDakika = hz.SureDakika,
             Ucret = hz.Ucret,
             Durum = "Bekliyor"
-        });
+        };
+        _vt.Randevular.Add(yeni);
         _vt.SaveChanges();
-        return null;
+        return (null, yeni);
     }
 }
