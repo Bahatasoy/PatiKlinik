@@ -20,7 +20,8 @@ public class AsiController : Controller
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     // id = hayvanin id'si. hayvan baskasinin ise karne acilmaz
-    public IActionResult Karne(int id)
+    // duzenle = duzenlenecek asinin id'si, alttaki form onunla dolar
+    public IActionResult Karne(int id, int? duzenle)
     {
         var karneSahibi = _vt.EvcilHayvanlar
             .Include(e => e.Asilar)
@@ -30,6 +31,7 @@ public class AsiController : Controller
         {
             return NotFound();
         }
+        ViewBag.Duzenlenen = karneSahibi.Asilar.FirstOrDefault(a => a.Id == duzenle);
         return View(karneSahibi);
     }
 
@@ -39,6 +41,11 @@ public class AsiController : Controller
     {
         // once hayvan gercekten bu kullanicinin mi
         bool benimMi = _vt.EvcilHayvanlar.Any(e => e.Id == yeni.EvcilHayvanId && e.SahipId == Kimim);
+        // duzenlemede kayit da bu kullanicinin olmali
+        if (yeni.Id != 0 && !_vt.AsiKayitlari.Any(a => a.Id == yeni.Id && a.EvcilHayvan!.SahipId == Kimim))
+        {
+            benimMi = false;
+        }
         if (!benimMi)
         {
             return NotFound();
@@ -58,7 +65,14 @@ public class AsiController : Controller
         }
         else
         {
-            _vt.AsiKayitlari.Add(yeni);
+            if (yeni.Id == 0)
+            {
+                _vt.AsiKayitlari.Add(yeni);
+            }
+            else
+            {
+                _vt.AsiKayitlari.Update(yeni);
+            }
             _vt.SaveChanges();
             TempData["Mesaj"] = yeni.AsiAdi + " karneye işlendi.";
         }

@@ -1,6 +1,7 @@
 @model EvcilHayvan
 @{
     ViewData["Title"] = Model.Ad + " - Aşı Karnesi";
+    AsiKaydi? secili = ViewBag.Duzenlenen;
 }
 
 @if (TempData["Mesaj"] != null)
@@ -52,6 +53,7 @@
                 </td>
                 <td>
                     <form asp-action="Sil" asp-route-id="@a.Id" method="post" onsubmit="return confirm('Bu aşı karneden silinsin mi?')">
+                        <a asp-action="Karne" asp-route-id="@Model.Id" asp-route-duzenle="@a.Id" class="btn btn-sm btn-link p-0">düzenle</a>
                         <button class="btn btn-sm btn-link text-danger p-0">sil</button>
                     </form>
                 </td>
@@ -67,7 +69,8 @@
     <!-- karneye yeni satir -->
     <form asp-action="Ekle" method="post" class="karne-ekle">
         <input type="hidden" name="EvcilHayvanId" value="@Model.Id" />
-        <input name="AsiAdi" list="asiOnerileri" placeholder="Aşı adı" class="form-control" required />
+        <input type="hidden" name="Id" value="@(secili?.Id ?? 0)" />
+        <input name="AsiAdi" value="@secili?.AsiAdi" list="asiOnerileri" placeholder="Aşı adı" class="form-control" required />
         <datalist id="asiOnerileri">
             <option>Kuduz</option>
             <option>Karma</option>
@@ -76,9 +79,13 @@
             <option>İç Parazit</option>
             <option>Dış Parazit</option>
         </datalist>
-        <label>Yapıldı <input type="date" name="YapildigiTarih" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required /></label>
-        <label>Sonraki doz <input type="date" name="SonrakiDozTarihi" class="form-control" /></label>
-        <button class="btn btn-primary">Karneye İşle</button>
+        <label>Yapıldı <input type="date" name="YapildigiTarih" value="@((secili?.YapildigiTarih ?? DateTime.Today).ToString("yyyy-MM-dd"))" class="form-control" required /></label>
+        <label>Sonraki doz <input type="date" name="SonrakiDozTarihi" value="@secili?.SonrakiDozTarihi?.ToString("yyyy-MM-dd")" class="form-control" /></label>
+        <button class="btn btn-primary">@(secili == null ? "Karneye İşle" : "Değişikliği Kaydet")</button>
+        @if (secili != null)
+        {
+            <a asp-action="Karne" asp-route-id="@Model.Id">vazgeç</a>
+        }
     </form>
 </div>
 
