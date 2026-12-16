@@ -1,0 +1,55 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Gelen Randevular";
+    bool adminMi = User.IsInRole("Admin");
+}
+
+<h2>Gelen Randevular</h2>
+
+@if (Model.Count == 0)
+{
+    <p>Şu an randevu yok.</p>
+}
+
+<table class="table align-middle">
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>
+                <b>@r.Tarih.ToString("dd.MM.yyyy HH:mm")</b><br />
+                <small>@r.SureDakika dk &middot; @r.Ucret TL</small>
+            </td>
+            <td>
+                @r.EvcilHayvan!.Ad (@r.EvcilHayvan.Tur) &middot; @r.Hizmet!.Ad
+                @if (adminMi)
+                {
+                    <br /><small>Vet. Hekim @r.Veteriner!.AdSoyad</small>
+                }
+            </td>
+            <td class="text-end" style="width: 45%">
+                @if (r.Durum == "Bekliyor")
+                {
+                    <form asp-action="Muhurle" asp-route-id="@r.Id" method="post" class="d-inline">
+                        <button name="karar" value="Onaylandi" class="muhur-buton durum-onaylandi">ONAYLA</button>
+                        <button name="karar" value="Reddedildi" class="muhur-buton durum-reddedildi">REDDET</button>
+                    </form>
+                }
+                else if (r.Durum == "Onaylandi")
+                {
+                    <form asp-action="Tamamla" asp-route-id="@r.Id" method="post" class="d-flex gap-2">
+                        <input name="muayeneNotu" placeholder="Muayene notu" class="form-control form-control-sm" required />
+                        <button class="btn btn-sm btn-primary text-nowrap">Muayeneyi Bitir</button>
+                    </form>
+                }
+                else
+                {
+                    <span class="muhur durum-@r.Durum.ToLower()">@r.Durum.ToUpper()</span>
+                    @if (r.MuayeneNotu != null)
+                    {
+                        <div class="small fst-italic mt-1">@r.MuayeneNotu</div>
+                    }
+                }
+            </td>
+        </tr>
+    }
+</table>

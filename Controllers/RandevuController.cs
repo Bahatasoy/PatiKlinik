@@ -66,4 +66,69 @@ public class RandevuController : Controller
             .ToList();
         return View(benimkiler);
     }
+
+    // ---- admin ve hekim tarafi ----
+
+    // admin hepsini gorur, hekim sadece kendisine gelenleri
+    private IQueryable<Models.Randevu> GelenSorgu()
+    {
+        var sorgu = _vt.Randevular
+            .Include(r => r.EvcilHayvan)
+            .Include(r => r.Veteriner)
+            .Include(r => r.Hizmet)
+            .AsQueryable();
+
+        if (!User.IsInRole("Admin"))
+        {
+            sorgu = sorgu.Where(r => r.Veteriner!.Eposta == User.Identity!.Name);
+        }
+        return sorgu;
+    }
+
+    [Authorize(Roles = "Admin,Veteriner")]
+    public IActionResult Gelenler()
+    {
+        // once bekleyenler, sonra tarihe gore
+        var defter = GelenSorgu().OrderBy(r => r.Durum != "Bekliyor").ThenBy(r => r.Tarih).ToList();
+        return View(defter);
+    }
+
+    // karar: "Onaylandi" ya da "Reddedildi". sadece bekleyen randevuya muhur basilir
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Veteriner")]
+    public IActionResult Muhurle(int id, string karar)
+    {
+        var rdv = GelenSorgu().FirstOrDefault(r => r.Id == id);
+        if (rdv == null)
+        {
+            return NotFound();
+        }
+        if (rdv.Durum == "Bekliyor" && (karar == "Onaylandi" || karar == "Reddedildi"))
+        {
+            rdv.Durum = karar;
+            _vt.SaveChanges();
+        }
+        return RedirectToAction("Gelenler");
+    }
+
+    // onaylanan randevu muayeneden sonra notla kapatilir
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Veteriner")]
+    public IActionResult Tamamla(int id, string muayeneNotu)
+    {
+        var rdv = GelenSorgu().FirstOrDefault(r => r.Id == id);
+        if (rdv == null)
+        {
+            return NotFound();
+        }
+        if (rdv.Durum == "Onaylandi" && !string.IsNullOrWhiteSpace(muayeneNotu))
+        {
+            rdv.MuayeneNotu = muayeneNotu.Trim();
+            rdv.Durum = "Tamamlandi";
+            _vt.SaveChanges();
+        }
+        return RedirectToAction("Gelenler");
+    }
 }
