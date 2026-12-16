@@ -22,7 +22,7 @@ public class HesapController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Giris(HesapGirdisi frm)
+    public async Task<IActionResult> Giris(HesapGirdisi frm, string? returnUrl)
     {
         if (!ModelState.IsValid)
         {
@@ -34,6 +34,12 @@ public class HesapController : Controller
         {
             ModelState.AddModelError("", "E-posta ya da şifre yanlış");
             return View(frm);
+        }
+
+        // giris sayfasina bir sayfadan atildiysa oraya geri don (sadece kendi sitemizin adresi)
+        if (Url.IsLocalUrl(returnUrl))
+        {
+            return Redirect(returnUrl!);
         }
         return RedirectToAction("Index", "Home");
     }

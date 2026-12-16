@@ -5,7 +5,7 @@
 
 <div class="fis">
     <div class="fis-ust">HASTA KABUL &middot; GİRİŞ</div>
-    <form asp-action="Giris" method="post">
+    <form asp-action="Giris" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <div class="mb-3">
             <label asp-for="Eposta" class="form-label"></label>
