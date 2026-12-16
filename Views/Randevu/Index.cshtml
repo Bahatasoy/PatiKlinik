@@ -1,0 +1,41 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Randevularım";
+}
+
+<h2>Randevularım</h2>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<a asp-action="Al" class="btn btn-primary mb-3">+ Randevu Al</a>
+
+@if (Model.Count == 0)
+{
+    <p>Henüz randevun yok.</p>
+}
+
+<table class="table">
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>
+                <b>@r.Tarih.ToString("dd.MM.yyyy HH:mm")</b><br />
+                <small>@r.SureDakika dk</small>
+            </td>
+            <td>
+                @r.EvcilHayvan!.Ad &middot; @r.Hizmet!.Ad<br />
+                <small>Vet. Hekim @r.Veteriner!.AdSoyad &middot; @r.Ucret TL</small>
+                @if (r.MuayeneNotu != null)
+                {
+                    <div class="small fst-italic">Hekim notu: @r.MuayeneNotu</div>
+                }
+            </td>
+            <td class="text-end">
+                <span class="muhur durum-@r.Durum.ToLower()">@r.Durum.ToUpper()</span>
+            </td>
+        </tr>
+    }
+</table>

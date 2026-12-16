@@ -187,3 +187,32 @@ h2 {
 
 .dosya { position: relative; }
 .dosya-uyari { position: absolute; top: 34px; right: 6px; background: #fffdf6; }
+
+/* randevu: bos saatler sira fisi gibi */
+.fisler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sira-fisi {
+  width: 70px;
+  padding: 8px 0;
+  background: #fffdf6;
+  border: 1px dashed #24412f;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 1.1rem;
+  color: #24412f;
+}
+
+.sira-fisi:hover {
+  background: #24412f;
+  color: #f4efe3;
+}
+
+/* randevu durum muhurleri */
+.durum-bekliyor { color: #b9770e; }
+.durum-onaylandi { color: #1e8449; }
+.durum-reddedildi { color: #c0392b; }
+.durum-tamamlandi { color: #555; }

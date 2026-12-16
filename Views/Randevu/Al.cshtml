@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Randevu Al";
+    List<Hizmet> hizmetler = ViewBag.Hizmetler;
+    List<Veteriner> hekimler = ViewBag.Hekimler;
+    List<EvcilHayvan> hayvanlarim = ViewBag.Hayvanlarim;
+    List<DateTime>? saatler = ViewBag.Saatler;
+    DateTime gun = ViewBag.Gun;
+}
+
+<h2>Randevu Al</h2>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (hayvanlarim.Count == 0)
+{
+    <p>Randevu almak için önce <a asp-controller="Hayvan" asp-action="Ekle">bir hayvan dosyası açın</a>.</p>
+    return;
+}
+
+<!-- 1. adim: ne, kim, ne zaman -->
+<form asp-action="Al" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Hizmet</label>
+        <select name="hizmetId" class="form-select" required>
+            <option value="">-- seçin --</option>
+            @foreach (var hz in hizmetler)
+            {
+                <option value="@hz.Id" selected="@(ViewBag.HizmetId == hz.Id)">@hz.Ad (@hz.SureDakika dk, @hz.Ucret TL)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Hekim</label>
+        <select name="veterinerId" class="form-select" required>
+            <option value="">-- seçin --</option>
+            @foreach (var dr in hekimler)
+            {
+                <option value="@dr.Id" selected="@(ViewBag.VeterinerId == dr.Id)">@dr.AdSoyad - @string.Join(", ", dr.Hizmetler.Select(x => x.Ad))</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Gün</label>
+        <input type="date" name="gun" value="@gun.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Boş saatlere bak</button>
+    </div>
+</form>
+
+<!-- 2. adim: bos saat fisleri -->
+@if (saatler != null)
+{
+    if (saatler.Count == 0)
+    {
+        <p>Bu gün için boş saat yok. Hekim bu hizmeti vermiyor, o gün pazar ya da saatler dolu olabilir. Başka bir gün ya da hekim deneyin.</p>
+    }
+    else
+    {
+        <form asp-action="Al" method="post">
+            <input type="hidden" name="hizmetId" value="@ViewBag.HizmetId" />
+            <input type="hidden" name="veterinerId" value="@ViewBag.VeterinerId" />
+
+            <div class="mb-3" style="max-width: 300px">
+                <label class="form-label">Hangi hayvan için?</label>
+                <select name="hayvanId" class="form-select">
+                    @foreach (var p in hayvanlarim)
+                    {
+                        <option value="@p.Id">@p.Ad (@p.Tur)</option>
+                    }
+                </select>
+            </div>
+
+            <p class="mb-2">@gun.ToString("dd.MM.yyyy") için boş saatler, birine basın:</p>
+            <div class="fisler">
+                @foreach (var s in saatler)
+                {
+                    <button name="baslangic" value="@s.ToString("yyyy-MM-ddTHH:mm")" class="sira-fisi">@s.ToString("HH:mm")</button>
+                }
+            </div>
+        </form>
+    }
+}

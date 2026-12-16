@@ -1,0 +1,69 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PatiKlinik.Data;
+using PatiKlinik.Services;
+
+namespace PatiKlinik.Controllers;
+
+[Authorize]
+public class RandevuController : Controller
+{
+    private readonly KlinikContext _vt;
+    private readonly RandevuServisi _servis;
+
+    public RandevuController(KlinikContext vt, RandevuServisi servis)
+    {
+        _vt = vt;
+        _servis = servis;
+    }
+
+    private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+    // 1. adim: hizmet, hekim, gun secilir. ucu de secilince bos saatler gosterilir
+    public IActionResult Al(int? hizmetId, int? veterinerId, DateTime? gun)
+    {
+        ViewBag.Hizmetler = _vt.Hizmetler.OrderBy(h => h.Ad).ToList();
+        ViewBag.Hekimler = _vt.Veterinerler.Include(d => d.Hizmetler).ToList();
+        ViewBag.Hayvanlarim = _vt.EvcilHayvanlar.Where(p => p.SahipId == Kimim).ToList();
+
+        ViewBag.HizmetId = hizmetId;
+        ViewBag.VeterinerId = veterinerId;
+        ViewBag.Gun = gun ?? DateTime.Today.AddDays(1);
+
+        if (hizmetId != null && veterinerId != null && gun != null)
+        {
+            ViewBag.Saatler = _servis.BosSaatler(veterinerId.Value, hizmetId.Value, gun.Value);
+        }
+        return View();
+    }
+
+    // 2. adim: saat fisine basinca buraya gelir
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Al(int hayvanId, int veterinerId, int hizmetId, DateTime baslangic)
+    {
+        var hata = _servis.Olustur(hayvanId, veterinerId, hizmetId, baslangic, Kimim);
+        if (hata != null)
+        {
+            TempData["Hata"] = hata;
+            return RedirectToAction("Al", new { hizmetId, veterinerId, gun = baslangic.ToString("yyyy-MM-dd") });
+        }
+
+        TempData["Mesaj"] = "Randevu talebin alındı. Onaylanınca durumu burada değişecek.";
+        return RedirectToAction("Index");
+    }
+
+    public IActionResult Index()
+    {
+        var benimkiler = _vt.Randevular
+            .Include(r => r.EvcilHayvan)
+            .Include(r => r.Veteriner)
+            .Include(r => r.Hizmet)
+            .Where(r => r.EvcilHayvan!.SahipId == Kimim)
+            .OrderByDescending(r => r.Tarih)
+            .ToList();
+        return View(benimkiler);
+    }
+}
