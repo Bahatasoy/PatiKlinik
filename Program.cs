@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
+using PatiKlinik.Services;
 
 // ondalik sayilar (4.5 kg gibi) her bilgisayarda nokta ile okunsun
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -22,6 +23,9 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
         ayar.Password.RequireNonAlphanumeric = false;
     })
     .AddEntityFrameworkStores<KlinikContext>();
+
+// randevu kurallari tek yerde: MVC, API ve MCP ayni servisi kullanir
+builder.Services.AddScoped<RandevuServisi>();
 
 builder.Services.ConfigureApplicationCookie(ayar =>
 {
