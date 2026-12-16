@@ -23,5 +23,8 @@ public class Veteriner
     [Display(Name = "Bitiş Saati")]
     public int BitisSaati { get; set; }
 
+    // hekim bu e-posta ile giris yapar ve kendi randevularini onaylar (bos olabilir)
+    public string? Eposta { get; set; }
+
     public List<Hizmet> Hizmetler { get; set; } = new();
 }

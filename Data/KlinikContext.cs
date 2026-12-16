@@ -30,9 +30,9 @@ public class KlinikContext : IdentityDbContext<IdentityUser>
         );
 
         modelBuilder.Entity<Veteriner>().HasData(
-            new Veteriner { Id = 1, AdSoyad = "Elif Yalçın", Uzmanlik = "Küçük Hayvan", BaslamaSaati = 9, BitisSaati = 17 },
-            new Veteriner { Id = 2, AdSoyad = "Murat Kaya", Uzmanlik = "Cerrahi", BaslamaSaati = 10, BitisSaati = 19 },
-            new Veteriner { Id = 3, AdSoyad = "Selin Aksoy", Uzmanlik = "Egzotik", BaslamaSaati = 9, BitisSaati = 14 }
+            new Veteriner { Id = 1, AdSoyad = "Elif Yalçın", Uzmanlik = "Küçük Hayvan", BaslamaSaati = 9, BitisSaati = 17, Eposta = "elif@patiklinik.com" },
+            new Veteriner { Id = 2, AdSoyad = "Murat Kaya", Uzmanlik = "Cerrahi", BaslamaSaati = 10, BitisSaati = 19, Eposta = "murat@patiklinik.com" },
+            new Veteriner { Id = 3, AdSoyad = "Selin Aksoy", Uzmanlik = "Egzotik", BaslamaSaati = 9, BitisSaati = 14, Eposta = "selin@patiklinik.com" }
         );
 
         // hangi veteriner hangi hizmeti veriyor (coka-cok ara tablo)

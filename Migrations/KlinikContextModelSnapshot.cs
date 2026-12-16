@@ -441,6 +441,9 @@ namespace PatiKlinik.Migrations
                     b.Property<int>("BitisSaati")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Eposta")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Uzmanlik")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -456,6 +459,7 @@ namespace PatiKlinik.Migrations
                             AdSoyad = "Elif Yalçın",
                             BaslamaSaati = 9,
                             BitisSaati = 17,
+                            Eposta = "elif@patiklinik.com",
                             Uzmanlik = "Küçük Hayvan"
                         },
                         new
@@ -464,6 +468,7 @@ namespace PatiKlinik.Migrations
                             AdSoyad = "Murat Kaya",
                             BaslamaSaati = 10,
                             BitisSaati = 19,
+                            Eposta = "murat@patiklinik.com",
                             Uzmanlik = "Cerrahi"
                         },
                         new
@@ -472,6 +477,7 @@ namespace PatiKlinik.Migrations
                             AdSoyad = "Selin Aksoy",
                             BaslamaSaati = 9,
                             BitisSaati = 14,
+                            Eposta = "selin@patiklinik.com",
                             Uzmanlik = "Egzotik"
                         });
                 });
