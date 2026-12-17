@@ -7,8 +7,7 @@ using PatiKlinik.Models;
 
 namespace PatiKlinik.Controllers;
 
-// her sorguda "bu hayvan giris yapan kisinin mi" diye bakiyoruz.
-// boylece adres cubugunda id degistiren baskasinin hayvanini goremez
+// her sorguda SahipId kontrolu var
 [Authorize]
 public class HayvanController : Controller
 {
@@ -45,7 +44,7 @@ public class HayvanController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    // Bind: formdan sadece bu alanlar alinir, biri gizlice Asilar ya da SahipId gonderse bile dikkate alinmaz
+    // sadece bu alanlari formdan al
     public IActionResult Ekle([Bind("Id,Ad,Tur,Irk,DogumTarihi,Kilo")] EvcilHayvan pati)
     {
         if (pati.DogumTarihi > DateTime.Today)
@@ -64,7 +63,7 @@ public class HayvanController : Controller
         }
         else
         {
-            // baskasinin hayvanini duzenlemeye calisiyorsa durdur
+            // baskasinin hayvani ise
             if (!_vt.EvcilHayvanlar.Any(p => p.Id == pati.Id && p.SahipId == Kimim))
             {
                 return NotFound();

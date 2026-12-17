@@ -7,9 +7,7 @@ using PatiKlinik.Services;
 
 namespace PatiKlinik.Mcp;
 
-// MCP istemcisinin (ornek: MCP Inspector, Claude) cagirabildigi 3 arac.
-// /mcp adresi giris istiyor, araclar sadece giris yapan kisinin hayvanlarina bakar.
-// randevu kurallari yine RandevuServisi'nde, burada tekrar yazilmadi.
+// mcp araclari. /mcp giris istiyor
 [McpServerToolType]
 public static class KlinikAraclari
 {

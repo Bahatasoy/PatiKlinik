@@ -4,8 +4,7 @@ using PatiKlinik.Models;
 
 namespace PatiKlinik.Services;
 
-// randevu kurallari sadece burada yazili.
-// MVC sayfalari, API ve MCP hepsi bu sinifi kullaniyor
+// randevu kurallari burada
 public class RandevuServisi
 {
     private readonly KlinikContext _vt;
@@ -35,7 +34,7 @@ public class RandevuServisi
                      && r.Tarih >= bas.Date && r.Tarih < bas.Date.AddDays(1))
             .ToList();
 
-        // iki zaman araligi ust uste biniyor mu: biri bitmeden digeri basliyorsa cakisir
+        // biri bitmeden digeri basliyorsa cakisir
         bool cakisiyor = oGun.Any(r => bas < r.Tarih.AddMinutes(r.SureDakika) && r.Tarih < bit);
         if (cakisiyor)
             return "Bu saatte hekimin başka bir randevusu var.";

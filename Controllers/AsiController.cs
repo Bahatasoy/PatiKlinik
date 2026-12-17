@@ -19,8 +19,7 @@ public class AsiController : Controller
 
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // id = hayvanin id'si. hayvan baskasinin ise karne acilmaz
-    // duzenle = duzenlenecek asinin id'si, alttaki form onunla dolar
+    // id = hayvan id, duzenle = asi id
     public IActionResult Karne(int id, int? duzenle)
     {
         var karneSahibi = _vt.EvcilHayvanlar

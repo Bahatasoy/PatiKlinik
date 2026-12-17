@@ -58,7 +58,7 @@ public class VeterinerController : Controller
             return View(doktor);
         }
 
-        // duzenlemede eski kaydi hizmetleriyle birlikte cekiyoruz, e-postasi da kaybolmasin
+        // eski kaydi cekip uzerine yaz (eposta kaybolmasin)
         var kayit = doktor.Id == 0
             ? new Veteriner()
             : _vt.Veterinerler.Include(d => d.Hizmetler).FirstOrDefault(d => d.Id == doktor.Id);
@@ -93,7 +93,7 @@ public class VeterinerController : Controller
             return NotFound();
         }
 
-        // randevusu olan hekim silinirse randevulari da gider, izin vermiyoruz
+        // randevusu varsa silme
         if (_vt.Randevular.Any(r => r.VeterinerId == id))
         {
             TempData["Hata"] = doktor.AdSoyad + " silinemez, adına kayıtlı randevular var.";

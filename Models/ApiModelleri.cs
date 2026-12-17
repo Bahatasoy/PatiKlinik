@@ -1,7 +1,6 @@
 namespace PatiKlinik.Models;
 
-// API disariya veritabani siniflarini degil bu sade kopyalari (DTO) verir.
-// boylece SahipId gibi alanlar disari sizmaz, iliskiler de sonsuz donguye girmez
+// api'nin dondugu DTO'lar
 public record HekimDto(int Id, string AdSoyad, string Uzmanlik, string CalismaSaati, List<string> Hizmetler);
 
 public record RandevuDto(int Id, string Hayvan, string Hizmet, string Hekim, DateTime Tarih, int SureDakika, int Ucret, string Durum);

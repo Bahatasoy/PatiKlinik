@@ -24,10 +24,9 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
     })
     .AddEntityFrameworkStores<KlinikContext>();
 
-// randevu kurallari tek yerde: MVC, API ve MCP ayni servisi kullanir
 builder.Services.AddScoped<RandevuServisi>();
 
-// MCP sunucusu: Mcp/KlinikAraclari.cs icindeki araclari /mcp adresinde yayinlar
+// mcp sunucusu (araclar Mcp klasorunde)
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddMcpServer().WithHttpTransport().WithToolsFromAssembly();
 
@@ -36,7 +35,7 @@ builder.Services.ConfigureApplicationCookie(ayar =>
     ayar.LoginPath = "/Hesap/Giris";
     ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
 
-    // API ve MCP giris sayfasina yonlendirilmez, 401 / 403 doner
+    // api ve mcp icin giris sayfasina atma, 401 / 403 don
     ayar.Events.OnRedirectToLogin = c =>
     {
         if (ApiMi(c.Request)) c.Response.StatusCode = 401;

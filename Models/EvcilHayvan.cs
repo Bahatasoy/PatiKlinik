@@ -26,7 +26,7 @@ public class EvcilHayvan
     [Display(Name = "Kilo (kg)")]
     public double Kilo { get; set; }
 
-    // hayvanin sahibi olan kullanicinin id'si. formdan gelmez, controller'da biz koyuyoruz
+    // sahibin kullanici id'si (controller dolduruyor)
     [ValidateNever]
     public string SahipId { get; set; } = "";
 

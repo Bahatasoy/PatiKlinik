@@ -3,9 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace PatiKlinik.Services;
 
-// API ve MCP tarayicidan cagrilmadigi icin cerez yok.
-// istemci her istekte "Authorization: Basic base64(eposta:sifre)" basligini gonderir,
-// biz de sitedeki kullanici gibi giris yapmis sayariz.
+// api ve mcp icin: Authorization: Basic base64(eposta:sifre)
 public static class BasicGiris
 {
     public static async Task Kontrol(HttpContext ctx, Func<Task> devam)

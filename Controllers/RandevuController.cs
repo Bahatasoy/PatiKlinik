@@ -22,7 +22,7 @@ public class RandevuController : Controller
 
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // 1. adim: hizmet, hekim, gun secilir. ucu de secilince bos saatler gosterilir
+    // hizmet, hekim, gun secilince bos saatler cikar
     public IActionResult Al(int? hizmetId, int? veterinerId, DateTime? gun)
     {
         ViewBag.Hizmetler = _vt.Hizmetler.OrderBy(h => h.Ad).ToList();
@@ -40,7 +40,7 @@ public class RandevuController : Controller
         return View();
     }
 
-    // 2. adim: saat fisine basinca buraya gelir
+    // saat fisine basinca
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Al(int hayvanId, int veterinerId, int hizmetId, DateTime baslangic)
@@ -68,7 +68,7 @@ public class RandevuController : Controller
         return View(benimkiler);
     }
 
-    // uye kendi randevusunu iptal eder. tamamlanan muayene gecmisi silinmez
+    // tamamlanan iptal edilmez
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Iptal(int id)
@@ -116,7 +116,7 @@ public class RandevuController : Controller
         return View(defter);
     }
 
-    // karar: "Onaylandi" ya da "Reddedildi". sadece bekleyen randevuya muhur basilir
+    // karar: Onaylandi / Reddedildi
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Veteriner")]

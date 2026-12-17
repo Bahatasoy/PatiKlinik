@@ -36,7 +36,7 @@ public class HesapController : Controller
             return View(frm);
         }
 
-        // giris sayfasina bir sayfadan atildiysa oraya geri don (sadece kendi sitemizin adresi)
+        // geldigi sayfaya don
         if (Url.IsLocalUrl(returnUrl))
         {
             return Redirect(returnUrl!);
