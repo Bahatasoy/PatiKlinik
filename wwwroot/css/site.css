@@ -229,3 +229,30 @@ h2 {
 }
 
 .muhur-buton:hover { transform: rotate(0deg) scale(1.08); }
+
+/* yonetim paneli: mantar panoya igneli notlar */
+.pano {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px;
+  background: #b98b5e;
+  border: 8px solid #7a5230;
+  border-radius: 4px;
+}
+
+.pano-notu {
+  width: 150px;
+  padding: 14px 10px;
+  background: #fff7a8;
+  box-shadow: 2px 3px 4px rgba(0, 0, 0, .3);
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+.pano-notu:nth-child(even) { transform: rotate(2deg); background: #d9f2c4; }
+
+.pano-deger {
+  font-size: 2rem;
+  font-weight: bold;
+}

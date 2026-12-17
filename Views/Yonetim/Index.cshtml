@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+    string bekleyen = ViewBag.Bekleyen.ToString();
+    string bugun = ViewBag.Bugun.ToString();
+    string hayvan = ViewBag.Hayvan.ToString();
+    string hesap = ViewBag.Hesap.ToString();
+    string ciro = ViewBag.Ciro.ToString();
+}
+
+<h2>Yönetim Paneli</h2>
+
+<!-- her kutu ayni partial view: Views/Shared/_PanoNotu.cshtml -->
+<div class="pano">
+    <partial name="_PanoNotu" model='("bekleyen randevu", bekleyen)' />
+    <partial name="_PanoNotu" model='("bugünkü randevu", bugun)' />
+    <partial name="_PanoNotu" model='("kayıtlı hayvan", hayvan)' />
+    <partial name="_PanoNotu" model='("hesap", hesap)' />
+    <partial name="_PanoNotu" model='("TL ciro (tamamlanan)", ciro)' />
+</div>
+
+<div class="list-group mt-4" style="max-width: 400px">
+    <a asp-controller="Randevu" asp-action="Gelenler" class="list-group-item">Gelen randevuları onayla / reddet</a>
+    <a asp-controller="Hizmet" asp-action="Index" class="list-group-item">Hizmetleri yönet</a>
+    <a asp-controller="Veteriner" asp-action="Index" class="list-group-item">Hekimleri yönet</a>
+    <a href="/api/rapor/hizmetler" class="list-group-item">Hizmet bazında ciro raporu (API)</a>
+</div>
