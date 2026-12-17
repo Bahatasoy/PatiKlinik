@@ -70,6 +70,11 @@ public class HizmetController : Controller
         {
             return NotFound();
         }
+        if (_vt.Randevular.Any(r => r.HizmetId == id))
+        {
+            TempData["Hata"] = hz.Ad + " silinemez, bu hizmetle alınmış randevular var.";
+            return RedirectToAction("Index");
+        }
 
         _vt.Hizmetler.Remove(hz);
         _vt.SaveChanges();

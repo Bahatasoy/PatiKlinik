@@ -9,6 +9,10 @@
 {
     <div class="alert alert-success">@TempData["Mesaj"]</div>
 }
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
 
 @if (User.IsInRole("Admin"))
 {
@@ -23,6 +27,13 @@
             <div>@dr.Uzmanlik</div>
             <small>@dr.BaslamaSaati.ToString("00"):00 - @dr.BitisSaati.ToString("00"):00</small>
             <small>@string.Join(", ", dr.Hizmetler.Select(x => x.Ad))</small>
+            @if (User.IsInRole("Admin"))
+            {
+                <form asp-action="Sil" asp-route-id="@dr.Id" method="post" class="mt-2" onsubmit="return confirm('Hekim silinsin mi?')">
+                    <a asp-action="Ekle" asp-route-id="@dr.Id" class="btn btn-sm btn-light">Düzenle</a>
+                    <button class="btn btn-sm btn-light text-danger">Sil</button>
+                </form>
+            }
         </div>
     }
 </div>

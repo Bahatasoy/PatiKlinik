@@ -1,13 +1,14 @@
 @model Veteriner
 @{
-    ViewData["Title"] = "Yeni Hekim";
+    ViewData["Title"] = Model.Id == 0 ? "Yeni Hekim" : "Hekimi Düzenle";
     List<Hizmet> tumHizmetler = ViewBag.Hizmetler;
 }
 
-<h2>Yeni Hekim</h2>
+<h2>@ViewData["Title"]</h2>
 
 <form asp-action="Ekle" method="post" style="max-width: 400px">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
 
     <div class="mb-3">
         <label asp-for="AdSoyad" class="form-label"></label>
@@ -42,7 +43,7 @@
     @foreach (var hz in tumHizmetler)
     {
         <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="secilenler" value="@hz.Id" id="hz@(hz.Id)" />
+            <input class="form-check-input" type="checkbox" name="secilenler" value="@hz.Id" id="hz@(hz.Id)" checked="@Model.Hizmetler.Any(x => x.Id == hz.Id)" />
             <label class="form-check-label" for="hz@(hz.Id)">@hz.Ad</label>
         </div>
     }
