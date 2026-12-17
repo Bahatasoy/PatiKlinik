@@ -32,7 +32,7 @@
             }
         </select>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-3">
         <label class="form-label">Hekim</label>
         <select name="veterinerId" class="form-select" required>
             <option value="">-- seçin --</option>
@@ -46,8 +46,8 @@
         <label class="form-label">Gün</label>
         <input type="date" name="gun" value="@gun.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" required />
     </div>
-    <div class="col-md-2">
-        <button class="btn btn-primary w-100">Boş saatlere bak</button>
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100 text-nowrap">Boş saatlere bak</button>
     </div>
 </form>
 

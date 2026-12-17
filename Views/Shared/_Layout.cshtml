@@ -1,83 +1,72 @@
 ﻿<!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Pati Klinik</title>
-    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Serif:wght@500;600&family=Manrope:wght@400;600;700&display=swap" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/PatiKlinik.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Pati Klinik</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Hizmet" asp-action="Index">Hizmetler</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Veteriner" asp-action="Index">Hekimler</a>
-                        </li>
-                        @if (User.Identity!.IsAuthenticated)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Hayvan" asp-action="Index">Hayvanlarım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Randevu" asp-action="Index">Randevularım</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Randevu" asp-action="Gelenler">Gelen Randevular</a>
-                            </li>
-                        }
-                    </ul>
+    <header class="ust">
+        <nav class="navbar navbar-expand-lg menu-kabuk">
+            <a class="navbar-brand marka" asp-controller="Home" asp-action="Index">
+                <span class="marka-isaret"></span> Pati Klinik
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Veteriner" asp-action="Index">Hekimler</a></li>
                     @if (User.Identity!.IsAuthenticated)
                     {
-                        <form asp-controller="Hesap" asp-action="Cikis" method="post" class="d-flex align-items-center gap-2">
-                            <span class="text-light small">@User.Identity.Name</span>
-                            <button class="btn btn-sm btn-outline-light">Çıkış</button>
-                        </form>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Hayvan" asp-action="Index">Hayvanlarım</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Randevu" asp-action="Index">Randevularım</a></li>
                     }
-                    else
+                    @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
                     {
-                        <a class="nav-link" asp-controller="Hesap" asp-action="Giris">Giriş</a>
-                        <a class="btn btn-sm btn-outline-light ms-2" asp-controller="Hesap" asp-action="Kayit">Üye Ol</a>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Randevu" asp-action="Gelenler">Gelen Randevular</a></li>
                     }
-                </div>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim</a></li>
+                    }
+                </ul>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <form asp-controller="Hesap" asp-action="Cikis" method="post" class="d-flex align-items-center gap-2">
+                        <span class="menu-kim">@User.Identity.Name</span>
+                        <button class="btn btn-sm btn-outline-light">Çıkış</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center gap-2">
+                        <a class="nav-link" asp-controller="Hesap" asp-action="Giris">Giriş</a>
+                        <a class="btn btn-primary btn-sm" asp-controller="Hesap" asp-action="Kayit">Üye Ol</a>
+                    </div>
+                }
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Pati Klinik
+    <main class="container sayfa">
+        @RenderBody()
+    </main>
+
+    <footer class="alt">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>&copy; 2026 Pati Klinik</span>
+            <span>Pazartesi - Cumartesi 09:00 - 19:00</span>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

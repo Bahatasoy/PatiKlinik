@@ -1,20 +1,42 @@
 ﻿@{
     ViewData["Title"] = "Ana Sayfa";
     bool acik = ViewBag.Acik;
+    List<string> bant = ViewBag.Bant;
 }
 
-<div class="tabela">
-    <div class="tabela-ad">PATİ KLİNİK</div>
-    <div class="tabela-durum @(acik ? "acik" : "kapali")">
-        @(acik ? "AÇIĞIZ" : "KAPALIYIZ")
+<section class="giris-alani">
+    <div class="giris-yazi">
+        <span class="ust-etiket">VETERİNER KLİNİĞİ</span>
+        <h1>Dostunuzun sağlığı,<br />tek bir dosyada.</h1>
+        <p>Hayvanınızı kaydedin, aşı karnesini takip edin, hekiminizden boş saate randevu alın.</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="Randevu" asp-action="Al" class="btn btn-primary">Randevu Al</a>
+            <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-light">Hizmetler</a>
+        </div>
     </div>
-    <table>
-        <tr><td>Pazartesi - Cumartesi</td><td>09:00 - 19:00</td></tr>
-        <tr><td>Pazar</td><td>Kapalı</td></tr>
-    </table>
-</div>
 
-<p class="text-center mt-4">
-    Hayvanınızı kaydedin, aşılarını takip edin, randevunuzu buradan alın.<br />
-    <a asp-controller="Hizmet" asp-action="Index">Hizmetlerimize göz atın</a>
-</p>
+    <div class="tabela">
+        <div class="tabela-ad">PATİ KLİNİK</div>
+        <div class="tabela-durum @(acik ? "acik" : "kapali")">
+            @(acik ? "AÇIĞIZ" : "KAPALIYIZ")
+        </div>
+        <table>
+            <tr><td>Pazartesi - Cumartesi</td><td>09:00 - 19:00</td></tr>
+            <tr><td>Pazar</td><td>Kapalı</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- liste iki kere yazili ki bant bosluksuz donsun -->
+<div class="bant">
+    <ul>
+        @for (int tur = 0; tur < 2; tur++)
+        {
+            foreach (var ad in bant)
+            {
+                <li>@ad</li>
+                <li class="bant-ayrac"></li>
+            }
+        }
+    </ul>
+</div>
