@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
+using PatiKlinik.Models;
 using PatiKlinik.Services;
 
 namespace PatiKlinik.Controllers;
@@ -67,10 +68,32 @@ public class RandevuController : Controller
         return View(benimkiler);
     }
 
+    // uye kendi randevusunu iptal eder. tamamlanan muayene gecmisi silinmez
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Iptal(int id)
+    {
+        var rdv = _vt.Randevular.FirstOrDefault(r => r.Id == id && r.EvcilHayvan!.SahipId == Kimim);
+        if (rdv == null)
+        {
+            return NotFound();
+        }
+        if (rdv.Durum == "Tamamlandi")
+        {
+            TempData["Mesaj"] = "Tamamlanan randevu iptal edilemez.";
+            return RedirectToAction("Index");
+        }
+
+        _vt.Randevular.Remove(rdv);
+        _vt.SaveChanges();
+        TempData["Mesaj"] = "Randevu iptal edildi.";
+        return RedirectToAction("Index");
+    }
+
     // ---- admin ve hekim tarafi ----
 
     // admin hepsini gorur, hekim sadece kendisine gelenleri
-    private IQueryable<Models.Randevu> GelenSorgu()
+    private IQueryable<Randevu> GelenSorgu()
     {
         var sorgu = _vt.Randevular
             .Include(r => r.EvcilHayvan)
