@@ -20,7 +20,6 @@ public class HizmetController : Controller
         return View(liste);
     }
 
-    // ekleme ve duzenleme ayni form: id yoksa yeni, varsa duzenle
     [Authorize(Roles = "Admin")]
     public IActionResult Ekle(int? id)
     {

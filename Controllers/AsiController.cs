@@ -19,7 +19,6 @@ public class AsiController : Controller
 
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // id = hayvan id, duzenle = asi id
     public IActionResult Karne(int id, int? duzenle)
     {
         var karneSahibi = _vt.EvcilHayvanlar
@@ -38,9 +37,7 @@ public class AsiController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Ekle([Bind("Id,AsiAdi,YapildigiTarih,SonrakiDozTarihi,EvcilHayvanId")] AsiKaydi yeni)
     {
-        // once hayvan gercekten bu kullanicinin mi
         bool benimMi = _vt.EvcilHayvanlar.Any(e => e.Id == yeni.EvcilHayvanId && e.SahipId == Kimim);
-        // duzenlemede kayit da bu kullanicinin olmali
         if (yeni.Id != 0 && !_vt.AsiKayitlari.Any(a => a.Id == yeni.Id && a.EvcilHayvan!.SahipId == Kimim))
         {
             benimMi = false;
@@ -82,7 +79,6 @@ public class AsiController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Sil(int id)
     {
-        // asinin bagli oldugu hayvanin sahibine bakiyoruz
         var silinecek = _vt.AsiKayitlari.FirstOrDefault(a => a.Id == id && a.EvcilHayvan!.SahipId == Kimim);
         if (silinecek == null)
         {

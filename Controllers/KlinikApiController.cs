@@ -21,7 +21,6 @@ public class KlinikApiController : ControllerBase
         _servis = servis;
     }
 
-    // GET /api/hekimler  ya da  /api/hekimler?hizmetId=3  (o hizmeti verenler)
     [HttpGet("hekimler")]
     public ActionResult<List<HekimDto>> Hekimler(int? hizmetId)
     {
@@ -40,7 +39,6 @@ public class KlinikApiController : ControllerBase
         return Ok(liste);
     }
 
-    // GET /api/hekimler/2
     [HttpGet("hekimler/{id}")]
     public ActionResult<HekimDto> Hekim(int id)
     {
@@ -58,7 +56,6 @@ public class KlinikApiController : ControllerBase
         return Ok(bulunan);
     }
 
-    // GET /api/bos-saatler?hizmetId=1&veterinerId=1&gun=2026-12-21
     [HttpGet("bos-saatler")]
     public ActionResult<List<string>> BosSaatler(int hizmetId, int veterinerId, DateTime? gun)
     {
@@ -77,7 +74,6 @@ public class KlinikApiController : ControllerBase
         return Ok(saatler);
     }
 
-    // GET /api/randevularim  (giris gerekli, sadece kendi randevularin)
     [Authorize]
     [HttpGet("randevularim")]
     public ActionResult<List<RandevuDto>> Randevularim()
@@ -92,7 +88,6 @@ public class KlinikApiController : ControllerBase
         return Ok(liste);
     }
 
-    // POST /api/randevular  govde: { "hayvanId": 1, "veterinerId": 1, "hizmetId": 1, "baslangic": "2026-12-21T10:00" }
     [Authorize]
     [HttpPost("randevular")]
     public ActionResult<RandevuDto> RandevuAc(RandevuIstegi istek)
@@ -110,7 +105,6 @@ public class KlinikApiController : ControllerBase
         return StatusCode(201, dto);
     }
 
-    // GET /api/rapor/hizmetler  hizmet turune gore randevu sayisi ve ciro (sadece admin)
     [Authorize(Roles = "Admin")]
     [HttpGet("rapor/hizmetler")]
     public ActionResult<List<HizmetRaporuDto>> HizmetRaporu()
@@ -118,8 +112,12 @@ public class KlinikApiController : ControllerBase
         var rapor = _vt.Randevular
             .Where(r => r.Durum != "Reddedildi")
             .GroupBy(r => r.Hizmet!.Ad)
-            .OrderByDescending(g => g.Sum(r => r.Ucret))
-            .Select(g => new HizmetRaporuDto(g.Key, g.Count(), g.Sum(r => r.Ucret)))
+            .Select(g => new HizmetRaporuDto(
+                g.Key,
+                g.Count(),
+                g.Sum(r => r.Durum == "Tamamlandi" ? r.Ucret : 0)))
+            .ToList()
+            .OrderByDescending(x => x.Ciro)
             .ToList();
         return Ok(rapor);
     }

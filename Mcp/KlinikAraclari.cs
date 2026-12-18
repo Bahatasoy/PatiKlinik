@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Server;
@@ -7,10 +8,14 @@ using PatiKlinik.Services;
 
 namespace PatiKlinik.Mcp;
 
-// mcp araclari. /mcp giris istiyor
 [McpServerToolType]
 public static class KlinikAraclari
 {
+    private static readonly CultureInfo Tr = CultureInfo.GetCultureInfo("tr-TR");
+
+    private static bool AyniMi(string a, string b) =>
+        string.Compare(a.Trim(), b.Trim(), true, Tr) == 0;
+
     private static string Kimim(IHttpContextAccessor erisim) =>
         erisim.HttpContext!.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
@@ -23,8 +28,7 @@ public static class KlinikAraclari
         if (!DateTime.TryParse(tarih, out var gun))
             return "Tarihi 2026-12-21 şeklinde yaz.";
 
-        var hz = vt.Hizmetler.AsEnumerable()
-            .FirstOrDefault(h => string.Equals(h.Ad, hizmetAdi, StringComparison.OrdinalIgnoreCase));
+        var hz = vt.Hizmetler.AsEnumerable().FirstOrDefault(h => AyniMi(h.Ad, hizmetAdi));
         if (hz == null)
             return "Böyle bir hizmet yok. Hizmetler: " + string.Join(", ", vt.Hizmetler.Select(h => h.Ad));
 
@@ -44,7 +48,7 @@ public static class KlinikAraclari
         [Description("Hayvanın adı, örnek: Boncuk")] string hayvanAdi)
     {
         var benimkiler = vt.EvcilHayvanlar.Include(e => e.Asilar).Where(e => e.SahipId == Kimim(erisim)).ToList();
-        var pati = benimkiler.FirstOrDefault(e => string.Equals(e.Ad, hayvanAdi, StringComparison.OrdinalIgnoreCase));
+        var pati = benimkiler.FirstOrDefault(e => AyniMi(e.Ad, hayvanAdi));
         if (pati == null)
             return "Bu isimde hayvanın yok. Hayvanların: " + string.Join(", ", benimkiler.Select(e => e.Ad));
 
@@ -75,9 +79,8 @@ public static class KlinikAraclari
     {
         string kimim = Kimim(erisim);
         var pati = vt.EvcilHayvanlar.Where(e => e.SahipId == kimim).AsEnumerable()
-            .FirstOrDefault(e => string.Equals(e.Ad, hayvanAdi, StringComparison.OrdinalIgnoreCase));
-        var hz = vt.Hizmetler.AsEnumerable()
-            .FirstOrDefault(h => string.Equals(h.Ad, hizmetAdi, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(e => AyniMi(e.Ad, hayvanAdi));
+        var hz = vt.Hizmetler.AsEnumerable().FirstOrDefault(h => AyniMi(h.Ad, hizmetAdi));
 
         if (pati == null) return "Olmadı: bu isimde hayvanın yok.";
         if (hz == null) return "Olmadı: böyle bir hizmet yok.";

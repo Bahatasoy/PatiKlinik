@@ -4,7 +4,6 @@ using PatiKlinik.Models;
 
 namespace PatiKlinik.Services;
 
-// randevu kurallari burada
 public class RandevuServisi
 {
     private readonly KlinikContext _vt;
@@ -14,8 +13,13 @@ public class RandevuServisi
         _vt = vt;
     }
 
-    // bu saate randevu verilebilir mi? sorun varsa sebebini yazar, yoksa null doner
-    private string? Sorun(Veteriner dr, Hizmet hz, DateTime bas)
+    private List<Randevu> GununRandevulari(int veterinerId, DateTime gun) =>
+        _vt.Randevular
+            .Where(r => r.VeterinerId == veterinerId && r.Durum != "Reddedildi"
+                     && r.Tarih >= gun.Date && r.Tarih < gun.Date.AddDays(1))
+            .ToList();
+
+    private string? Sorun(Veteriner dr, Hizmet hz, DateTime bas, List<Randevu> oGun)
     {
         var bit = bas.AddMinutes(hz.SureDakika);
 
@@ -28,13 +32,6 @@ public class RandevuServisi
         if (bas.Hour < dr.BaslamaSaati || bit > bas.Date.AddHours(dr.BitisSaati))
             return dr.AdSoyad + " sadece " + dr.BaslamaSaati + ":00 - " + dr.BitisSaati + ":00 arası çalışıyor.";
 
-        // hekimin o gunku randevulari (reddedilenler yer kaplamaz)
-        var oGun = _vt.Randevular
-            .Where(r => r.VeterinerId == dr.Id && r.Durum != "Reddedildi"
-                     && r.Tarih >= bas.Date && r.Tarih < bas.Date.AddDays(1))
-            .ToList();
-
-        // biri bitmeden digeri basliyorsa cakisir
         bool cakisiyor = oGun.Any(r => bas < r.Tarih.AddMinutes(r.SureDakika) && r.Tarih < bit);
         if (cakisiyor)
             return "Bu saatte hekimin başka bir randevusu var.";
@@ -42,7 +39,6 @@ public class RandevuServisi
         return null;
     }
 
-    // hekimin o gun o hizmet icin bos saatleri (yarim saatte bir bakar)
     public List<DateTime> BosSaatler(int veterinerId, int hizmetId, DateTime gun)
     {
         var uygunlar = new List<DateTime>();
@@ -51,16 +47,16 @@ public class RandevuServisi
         if (dr == null || hz == null)
             return uygunlar;
 
+        var oGun = GununRandevulari(dr.Id, gun);
         for (int dk = dr.BaslamaSaati * 60; dk < dr.BitisSaati * 60; dk += 30)
         {
             var aday = gun.Date.AddMinutes(dk);
-            if (Sorun(dr, hz, aday) == null)
+            if (Sorun(dr, hz, aday, oGun) == null)
                 uygunlar.Add(aday);
         }
         return uygunlar;
     }
 
-    // "Bekliyor" durumunda randevu acar. olmazsa Hata dolu, olursa Kayit dolu doner
     public (string? Hata, Randevu? Kayit) Olustur(int hayvanId, int veterinerId, int hizmetId, DateTime bas, string sahipId)
     {
         var pati = _vt.EvcilHayvanlar.FirstOrDefault(p => p.Id == hayvanId && p.SahipId == sahipId);
@@ -70,7 +66,7 @@ public class RandevuServisi
         if (dr == null) return ("Hekim bulunamadı.", null);
         if (hz == null) return ("Hizmet bulunamadı.", null);
 
-        var sorun = Sorun(dr, hz, bas);
+        var sorun = Sorun(dr, hz, bas, GununRandevulari(dr.Id, bas));
         if (sorun != null)
             return (sorun, null);
 

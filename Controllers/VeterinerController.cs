@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
@@ -9,20 +10,20 @@ namespace PatiKlinik.Controllers;
 public class VeterinerController : Controller
 {
     private readonly KlinikContext _vt;
+    private readonly UserManager<IdentityUser> _uyeYon;
 
-    public VeterinerController(KlinikContext vt)
+    public VeterinerController(KlinikContext vt, UserManager<IdentityUser> uyeYon)
     {
         _vt = vt;
+        _uyeYon = uyeYon;
     }
 
     public IActionResult Index()
     {
-        // Include: hekimin hizmetlerini de birlikte getir
         var doktorlar = _vt.Veterinerler.Include(d => d.Hizmetler).ToList();
         return View(doktorlar);
     }
 
-    // ekleme ve duzenleme ayni form
     [Authorize(Roles = "Admin")]
     public IActionResult Ekle(int? id)
     {
@@ -41,7 +42,7 @@ public class VeterinerController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
-    public IActionResult Ekle([Bind("Id,AdSoyad,Uzmanlik,BaslamaSaati,BitisSaati")] Veteriner doktor, List<int> secilenler)
+    public async Task<IActionResult> Ekle([Bind("Id,AdSoyad,Uzmanlik,BaslamaSaati,BitisSaati,Eposta")] Veteriner doktor, List<int> secilenler)
     {
         if (doktor.BitisSaati <= doktor.BaslamaSaati)
         {
@@ -54,11 +55,11 @@ public class VeterinerController : Controller
 
         if (!ModelState.IsValid)
         {
+            doktor.Hizmetler = _vt.Hizmetler.Where(x => secilenler.Contains(x.Id)).ToList();
             ViewBag.Hizmetler = _vt.Hizmetler.ToList();
             return View(doktor);
         }
 
-        // eski kaydi cekip uzerine yaz (eposta kaybolmasin)
         var kayit = doktor.Id == 0
             ? new Veteriner()
             : _vt.Veterinerler.Include(d => d.Hizmetler).FirstOrDefault(d => d.Id == doktor.Id);
@@ -71,6 +72,7 @@ public class VeterinerController : Controller
         kayit.Uzmanlik = doktor.Uzmanlik;
         kayit.BaslamaSaati = doktor.BaslamaSaati;
         kayit.BitisSaati = doktor.BitisSaati;
+        kayit.Eposta = string.IsNullOrWhiteSpace(doktor.Eposta) ? null : doktor.Eposta.Trim();
         kayit.Hizmetler = _vt.Hizmetler.Where(x => secilenler.Contains(x.Id)).ToList();
 
         if (kayit.Id == 0)
@@ -78,6 +80,17 @@ public class VeterinerController : Controller
             _vt.Veterinerler.Add(kayit);
         }
         _vt.SaveChanges();
+
+        if (kayit.Eposta != null && await _uyeYon.FindByEmailAsync(kayit.Eposta) == null)
+        {
+            var hesap = new IdentityUser { UserName = kayit.Eposta, Email = kayit.Eposta };
+            var sonuc = await _uyeYon.CreateAsync(hesap, "vet");
+            if (sonuc.Succeeded)
+            {
+                await _uyeYon.AddToRoleAsync(hesap, "Veteriner");
+            }
+        }
+
         TempData["Mesaj"] = kayit.AdSoyad + " kaydedildi.";
         return RedirectToAction("Index");
     }
@@ -93,7 +106,6 @@ public class VeterinerController : Controller
             return NotFound();
         }
 
-        // randevusu varsa silme
         if (_vt.Randevular.Any(r => r.VeterinerId == id))
         {
             TempData["Hata"] = doktor.AdSoyad + " silinemez, adına kayıtlı randevular var.";

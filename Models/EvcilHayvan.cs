@@ -26,7 +26,6 @@ public class EvcilHayvan
     [Display(Name = "Kilo (kg)")]
     public double Kilo { get; set; }
 
-    // sahibin kullanici id'si (controller dolduruyor)
     [ValidateNever]
     public string SahipId { get; set; } = "";
 

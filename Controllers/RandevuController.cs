@@ -22,7 +22,6 @@ public class RandevuController : Controller
 
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-    // hizmet, hekim, gun secilince bos saatler cikar
     public IActionResult Al(int? hizmetId, int? veterinerId, DateTime? gun)
     {
         ViewBag.Hizmetler = _vt.Hizmetler.OrderBy(h => h.Ad).ToList();
@@ -40,7 +39,6 @@ public class RandevuController : Controller
         return View();
     }
 
-    // saat fisine basinca
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Al(int hayvanId, int veterinerId, int hizmetId, DateTime baslangic)
@@ -68,7 +66,6 @@ public class RandevuController : Controller
         return View(benimkiler);
     }
 
-    // tamamlanan iptal edilmez
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Iptal(int id)
@@ -90,9 +87,6 @@ public class RandevuController : Controller
         return RedirectToAction("Index");
     }
 
-    // ---- admin ve hekim tarafi ----
-
-    // admin hepsini gorur, hekim sadece kendisine gelenleri
     private IQueryable<Randevu> GelenSorgu()
     {
         var sorgu = _vt.Randevular
@@ -111,12 +105,10 @@ public class RandevuController : Controller
     [Authorize(Roles = "Admin,Veteriner")]
     public IActionResult Gelenler()
     {
-        // once bekleyenler, sonra tarihe gore
         var defter = GelenSorgu().OrderBy(r => r.Durum != "Bekliyor").ThenBy(r => r.Tarih).ToList();
         return View(defter);
     }
 
-    // karar: Onaylandi / Reddedildi
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Veteriner")]
@@ -135,7 +127,6 @@ public class RandevuController : Controller
         return RedirectToAction("Gelenler");
     }
 
-    // onaylanan randevu muayeneden sonra notla kapatilir
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Veteriner")]

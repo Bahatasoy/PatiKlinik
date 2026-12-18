@@ -7,7 +7,6 @@ using PatiKlinik.Models;
 
 namespace PatiKlinik.Controllers;
 
-// her sorguda SahipId kontrolu var
 [Authorize]
 public class HayvanController : Controller
 {
@@ -18,7 +17,6 @@ public class HayvanController : Controller
         _vt = vt;
     }
 
-    // giris yapan kullanicinin id'si
     private string Kimim => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
     public IActionResult Index()
@@ -44,7 +42,6 @@ public class HayvanController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    // sadece bu alanlari formdan al
     public IActionResult Ekle([Bind("Id,Ad,Tur,Irk,DogumTarihi,Kilo")] EvcilHayvan pati)
     {
         if (pati.DogumTarihi > DateTime.Today)
@@ -63,7 +60,6 @@ public class HayvanController : Controller
         }
         else
         {
-            // baskasinin hayvani ise
             if (!_vt.EvcilHayvanlar.Any(p => p.Id == pati.Id && p.SahipId == Kimim))
             {
                 return NotFound();

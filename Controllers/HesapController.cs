@@ -36,7 +36,6 @@ public class HesapController : Controller
             return View(frm);
         }
 
-        // geldigi sayfaya don
         if (Url.IsLocalUrl(returnUrl))
         {
             return Redirect(returnUrl!);
@@ -66,7 +65,6 @@ public class HesapController : Controller
             return View(frm);
         }
 
-        // kendi kaydolan herkes "Uye" olur
         await _uyeYon.AddToRoleAsync(yeniUye, "Uye");
         await _oturum.SignInAsync(yeniUye, false);
         return RedirectToAction("Index", "Home");

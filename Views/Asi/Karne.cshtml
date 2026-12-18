@@ -66,7 +66,6 @@
         <p class="text-center my-3">Karnede henüz aşı yok.</p>
     }
 
-    <!-- karneye yeni satir -->
     <form asp-action="Ekle" method="post" class="karne-ekle">
         <input type="hidden" name="EvcilHayvanId" value="@Model.Id" />
         <input type="hidden" name="Id" value="@(secili?.Id ?? 0)" />

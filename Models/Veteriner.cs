@@ -14,7 +14,6 @@ public class Veteriner
     [Display(Name = "Uzmanlık")]
     public string Uzmanlik { get; set; } = "";
 
-    // musait oldugu saatler, ornek: 9 - 17
     [Range(0, 23, ErrorMessage = "0 ile 23 arası bir saat girin")]
     [Display(Name = "Başlama Saati")]
     public int BaslamaSaati { get; set; }
@@ -23,7 +22,8 @@ public class Veteriner
     [Display(Name = "Bitiş Saati")]
     public int BitisSaati { get; set; }
 
-    // hekim bu e-posta ile giris yapar ve kendi randevularini onaylar (bos olabilir)
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta yazın")]
+    [Display(Name = "E-posta")]
     public string? Eposta { get; set; }
 
     public List<Hizmet> Hizmetler { get; set; } = new();

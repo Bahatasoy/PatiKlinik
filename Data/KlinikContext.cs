@@ -5,7 +5,6 @@ using PatiKlinik.Models;
 
 namespace PatiKlinik.Data;
 
-// IdentityDbContext: kullanici ve rol tablolarini da bizim veritabanina ekler
 public class KlinikContext : IdentityDbContext<IdentityUser>
 {
     public KlinikContext(DbContextOptions<KlinikContext> options) : base(options) { }
@@ -20,7 +19,6 @@ public class KlinikContext : IdentityDbContext<IdentityUser>
     {
         base.OnModelCreating(modelBuilder);
 
-        // klinik ilk acildiginda hazir gelen hizmetler
         modelBuilder.Entity<Hizmet>().HasData(
             new Hizmet { Id = 1, Ad = "Muayene", SureDakika = 20, Ucret = 500 },
             new Hizmet { Id = 2, Ad = "Aşı", SureDakika = 15, Ucret = 400 },
@@ -36,7 +34,6 @@ public class KlinikContext : IdentityDbContext<IdentityUser>
             new Veteriner { Id = 4, AdSoyad = "Egemen Çeliker", Uzmanlik = "Dermatoloji", BaslamaSaati = 11, BitisSaati = 18, Eposta = "egemen@patiklinik.com" }
         );
 
-        // hangi veteriner hangi hizmeti veriyor (coka-cok ara tablo)
         modelBuilder.Entity<Veteriner>()
             .HasMany(v => v.Hizmetler)
             .WithMany(h => h.Veterinerler)

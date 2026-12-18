@@ -158,7 +158,7 @@ Hepsi `Controllers/KlinikApiController.cs` içinde. Veritabanı sınıfları yer
 ```
 curl -u ayse@ornek.com:123 -H "Content-Type: application/json" \
      -d '{"hayvanId":1,"veterinerId":3,"hizmetId":2,"baslangic":"2026-12-26T09:00"}' \
-     http://localhost:5199/api/randevular
+     http://localhost:5243/api/randevular
 ```
 
 Cevap (`201 Created`):
@@ -183,7 +183,7 @@ Aynı saate ikinci istek (`400 Bad Request`):
 
 ## MCP sunucusu
 
-Adres: `http://localhost:5199/mcp` (Streamable HTTP). Araçlar `Mcp/KlinikAraclari.cs` içinde. Uç giriş istiyor (API ile aynı Basic başlık), araçlar sadece giriş yapan kişinin hayvanlarına bakıyor. Randevu kuralları ayrıca yazılmadı, MVC sayfaları ve API'nin kullandığı `Services/RandevuServisi.cs` burada da kullanılıyor.
+Adres: `http://localhost:5243/mcp` (Streamable HTTP). Araçlar `Mcp/KlinikAraclari.cs` içinde. Uç giriş istiyor (API ile aynı Basic başlık), araçlar sadece giriş yapan kişinin hayvanlarına bakıyor. Randevu kuralları ayrıca yazılmadı, MVC sayfaları ve API'nin kullandığı `Services/RandevuServisi.cs` burada da kullanılıyor.
 
 | Araç | Parametreler | Ne yapar |
 |---|---|---|

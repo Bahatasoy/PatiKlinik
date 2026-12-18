@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Identity;
 
 namespace PatiKlinik.Services;
 
-// api ve mcp icin: Authorization: Basic base64(eposta:sifre)
 public static class BasicGiris
 {
     public static async Task Kontrol(HttpContext ctx, Func<Task> devam)
@@ -25,7 +24,6 @@ public static class BasicGiris
             }
             catch (FormatException)
             {
-                // bozuk baslik: giris yapmamis gibi devam et
             }
         }
         await devam();

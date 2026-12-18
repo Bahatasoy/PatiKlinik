@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using PatiKlinik.Data;
 using PatiKlinik.Services;
 
-// ondalik sayilar (4.5 kg gibi) her bilgisayarda nokta ile okunsun
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,7 +12,6 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<KlinikContext>(ayar =>
     ayar.UseSqlite(builder.Configuration.GetConnectionString("Klinik")));
 
-// uyelik sistemi. admin sifresi "sau" oldugu icin sifre kurallarini gevsettik
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
     {
         ayar.Password.RequiredLength = 3;
@@ -26,7 +24,6 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(ayar =>
 
 builder.Services.AddScoped<RandevuServisi>();
 
-// mcp sunucusu (araclar Mcp klasorunde)
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddMcpServer().WithHttpTransport().WithToolsFromAssembly();
 
@@ -35,7 +32,6 @@ builder.Services.ConfigureApplicationCookie(ayar =>
     ayar.LoginPath = "/Hesap/Giris";
     ayar.AccessDeniedPath = "/Hesap/Yetkisiz";
 
-    // api ve mcp icin giris sayfasina atma, 401 / 403 don
     ayar.Events.OnRedirectToLogin = c =>
     {
         if (ApiMi(c.Request)) c.Response.StatusCode = 401;

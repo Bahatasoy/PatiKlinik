@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PatiKlinik.Models;
 
-// giris ve kayit formu ayni iki alani kullaniyor
 public class HesapGirdisi
 {
     [Required(ErrorMessage = "E-posta boş olamaz")]
