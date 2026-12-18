@@ -71,6 +71,16 @@ namespace PatiKlinik.Migrations
                         {
                             HizmetlerId = 2,
                             VeterinerlerId = 3
+                        },
+                        new
+                        {
+                            HizmetlerId = 1,
+                            VeterinerlerId = 4
+                        },
+                        new
+                        {
+                            HizmetlerId = 5,
+                            VeterinerlerId = 4
                         });
                 });
 
@@ -456,29 +466,38 @@ namespace PatiKlinik.Migrations
                         new
                         {
                             Id = 1,
-                            AdSoyad = "Elif Yalçın",
+                            AdSoyad = "Baha Atasoy",
                             BaslamaSaati = 9,
                             BitisSaati = 17,
-                            Eposta = "elif@patiklinik.com",
+                            Eposta = "baha@patiklinik.com",
                             Uzmanlik = "Küçük Hayvan"
                         },
                         new
                         {
                             Id = 2,
-                            AdSoyad = "Murat Kaya",
+                            AdSoyad = "Talha Sefer",
                             BaslamaSaati = 10,
                             BitisSaati = 19,
-                            Eposta = "murat@patiklinik.com",
+                            Eposta = "talha@patiklinik.com",
                             Uzmanlik = "Cerrahi"
                         },
                         new
                         {
                             Id = 3,
-                            AdSoyad = "Selin Aksoy",
+                            AdSoyad = "Eren Aktaş",
                             BaslamaSaati = 9,
                             BitisSaati = 14,
-                            Eposta = "selin@patiklinik.com",
+                            Eposta = "eren@patiklinik.com",
                             Uzmanlik = "Egzotik"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AdSoyad = "Egemen Çeliker",
+                            BaslamaSaati = 11,
+                            BitisSaati = 18,
+                            Eposta = "egemen@patiklinik.com",
+                            Uzmanlik = "Dermatoloji"
                         });
                 });
 
