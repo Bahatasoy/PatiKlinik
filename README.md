@@ -31,12 +31,12 @@ Her sorguda kaydın sahibine bakılıyor. Bir üye adres çubuğunda id değişt
 dotnet run
 ```
 
-Veritabanı (`klinik.db`) ilk çalıştırmada migration'larla kendiliğinden oluşuyor. Hizmetler, 3 hekim ve hesaplar da hazır geliyor:
+Veritabanı (`klinik.db`) ilk çalıştırmada migration'larla kendiliğinden oluşuyor. Hizmetler, 4 hekim ve hesaplar da hazır geliyor:
 
 | Hesap | Şifre |
 |---|---|
 | g231210026@sakarya.edu.tr (Admin) | sau |
-| elif@patiklinik.com, murat@patiklinik.com, selin@patiklinik.com (Veteriner) | vet |
+| baha@, talha@, eren@, egemen@patiklinik.com (Veteriner) | vet |
 
 Üye hesabı için sitedeki "Üye Ol" sayfası kullanılıyor.
 
@@ -102,11 +102,11 @@ erDiagram
 
 ## Ekran görüntüleri
 
-Ana sayfa, çalışma saatleri ve hizmetlerin kayan bandı:
+Ana sayfa: çalışma saatleri, hizmetlerin kayan bandı, fiyat listesi ve hekimlerin saatleri:
 
 ![Ana sayfa](docs/ekran/ana-sayfa.jpg)
 
-Hayvanlarım (her hayvan bir hasta dosyası, aşısı geciken hayvanda uyarı çıkıyor):
+Hayvanlarım (her hayvan bir hasta dosyası, aşısı geciken hayvanın dosyasında hangi aşının geciktiği yazıyor):
 
 ![Hayvanlarım](docs/ekran/hayvanlarim.jpg)
 
@@ -122,7 +122,7 @@ Randevularım:
 
 ![Randevularım](docs/ekran/randevularim.jpg)
 
-Gelen randevular (admin ve hekim):
+Gelen randevular (admin ve hekim). Satırın solundaki çizginin rengi durumu gösteriyor, bekleyen randevuda karar seçilip kaydediliyor:
 
 ![Gelen randevular](docs/ekran/gelen-randevular.jpg)
 
@@ -164,7 +164,7 @@ curl -u ayse@ornek.com:123 -H "Content-Type: application/json" \
 Cevap (`201 Created`):
 
 ```json
-{"id":7,"hayvan":"Pamuk","hizmet":"Aşı","hekim":"Selin Aksoy","tarih":"2026-12-26T09:00:00","sureDakika":15,"ucret":400,"durum":"Bekliyor"}
+{"id":7,"hayvan":"Pamuk","hizmet":"Aşı","hekim":"Eren Aktaş","tarih":"2026-12-26T09:00:00","sureDakika":15,"ucret":400,"durum":"Bekliyor"}
 ```
 
 Aynı saate ikinci istek (`400 Bad Request`):
@@ -176,7 +176,7 @@ Aynı saate ikinci istek (`400 Bad Request`):
 Örnek: `GET /api/hekimler/1` (`200 OK`)
 
 ```json
-{"id":1,"adSoyad":"Elif Yalçın","uzmanlik":"Küçük Hayvan","calismaSaati":"9:00-17:00","hizmetler":["Muayene","Aşı","Tıraş ve Bakım"]}
+{"id":1,"adSoyad":"Baha Atasoy","uzmanlik":"Küçük Hayvan","calismaSaati":"9:00-17:00","hizmetler":["Muayene","Aşı","Tıraş ve Bakım"]}
 ```
 
 `GET /api/hekimler/99` → `404` `{"hata":"Böyle bir hekim yok."}`

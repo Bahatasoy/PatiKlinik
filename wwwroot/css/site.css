@@ -438,7 +438,7 @@ h3 { font-size: 1.25rem; margin-bottom: 1rem; }
 .durum-reddedildi, .asi-gecikti { --durum: #e08383; }
 .durum-tamamlandi { --durum: #94a3b8; }
 
-.satir > td:first-child { box-shadow: inset 3px 0 0 var(--durum); padding-left: 14px; }
+.satir > td:first-child { border-left: 3px solid var(--durum); padding-left: 14px; }
 
 .durum-yazi {
   display: inline-flex;
