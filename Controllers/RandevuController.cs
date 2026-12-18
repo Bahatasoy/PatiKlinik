@@ -120,7 +120,7 @@ public class RandevuController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Veteriner")]
-    public IActionResult Muhurle(int id, string karar)
+    public IActionResult KararVer(int id, string karar)
     {
         var rdv = GelenSorgu().FirstOrDefault(r => r.Id == id);
         if (rdv == null)

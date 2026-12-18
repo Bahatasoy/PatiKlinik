@@ -1,22 +1,25 @@
-﻿@{
+@{
     ViewData["Title"] = "Ana Sayfa";
     bool acik = ViewBag.Acik;
-    List<string> bant = ViewBag.Bant;
+    List<Hizmet> fiyatlar = ViewBag.Hizmetler;
+    List<Veteriner> hekimler = ViewBag.Hekimler;
 }
 
 <section class="giris-alani">
     <div class="giris-yazi">
-        <span class="ust-etiket">VETERİNER KLİNİĞİ</span>
-        <h1>Dostunuzun sağlığı,<br />tek bir dosyada.</h1>
-        <p>Hayvanınızı kaydedin, aşı karnesini takip edin, hekiminizden boş saate randevu alın.</p>
+        <h1>Pati Klinik</h1>
+        <p>Kedi, köpek, kuş ve egzotik hayvanlar için muayene, aşı ve bakım. Randevunuzu siteden alın, hekim onaylayınca kesinleşir.</p>
         <div class="d-flex gap-2 flex-wrap">
             <a asp-controller="Randevu" asp-action="Al" class="btn btn-primary">Randevu Al</a>
-            <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-light">Hizmetler</a>
+            @if (!User.Identity!.IsAuthenticated)
+            {
+                <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-outline-light">Üye Ol</a>
+            }
         </div>
     </div>
 
     <div class="tabela">
-        <div class="tabela-ad">PATİ KLİNİK</div>
+        <div class="tabela-ad">ÇALIŞMA SAATLERİ</div>
         <div class="tabela-durum @(acik ? "acik" : "kapali")">
             @(acik ? "AÇIĞIZ" : "KAPALIYIZ")
         </div>
@@ -32,11 +35,40 @@
     <ul>
         @for (int tur = 0; tur < 2; tur++)
         {
-            foreach (var ad in bant)
+            foreach (var hz in fiyatlar)
             {
-                <li>@ad</li>
+                <li>@hz.Ad</li>
                 <li class="bant-ayrac"></li>
             }
         }
     </ul>
+</div>
+
+<div class="row g-5 mt-1">
+    <div class="col-lg-6">
+        <h3>Fiyat listesi</h3>
+        <table class="table">
+            @foreach (var hz in fiyatlar)
+            {
+                <tr>
+                    <td>@hz.Ad</td>
+                    <td class="text-secondary">@hz.SureDakika dk</td>
+                    <td class="text-end">@hz.Ucret TL</td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div class="col-lg-6">
+        <h3>Hekimler</h3>
+        <table class="table">
+            @foreach (var dr in hekimler)
+            {
+                <tr>
+                    <td>@dr.AdSoyad</td>
+                    <td class="text-secondary">@dr.Uzmanlik</td>
+                    <td class="text-end">@dr.BaslamaSaati.ToString("00"):00 - @dr.BitisSaati.ToString("00"):00</td>
+                </tr>
+            }
+        </table>
+    </div>
 </div>

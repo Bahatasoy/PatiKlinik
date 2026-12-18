@@ -22,14 +22,14 @@
     {
         <div class="dosya">
             <div class="dosya-sekme">@p.Ad</div>
-            @if (p.Asilar.Any(a => a.SonrakiDozTarihi < DateTime.Today))
-            {
-                <span class="muhur gecikti dosya-uyari">AŞISI GECİKTİ</span>
-            }
             <div class="dosya-ic">
                 <div>Dosya No: @p.Id.ToString("0000")</div>
                 <div>@p.Tur / @p.Irk</div>
                 <div>@((DateTime.Today - p.DogumTarihi).Days / 365) yaşında, @p.Kilo kg</div>
+                @foreach (var geciken in p.Asilar.Where(a => a.SonrakiDozTarihi < DateTime.Today))
+                {
+                    <div class="durum-yazi asi-gecikti mt-1">@geciken.AsiAdi aşısı gecikti</div>
+                }
                 <form asp-action="Sil" asp-route-id="@p.Id" method="post" class="mt-2" onsubmit="return confirm('Dosya silinsin mi?')">
                     <a asp-controller="Asi" asp-action="Karne" asp-route-id="@p.Id" class="btn btn-sm btn-success">Aşı Karnesi</a>
                     <a asp-action="Ekle" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>

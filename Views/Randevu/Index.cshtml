@@ -20,7 +20,7 @@
 <table class="table">
     @foreach (var r in Model)
     {
-        <tr>
+        <tr class="satir durum-@r.Durum.ToLower()">
             <td>
                 <b>@r.Tarih.ToString("dd.MM.yyyy HH:mm")</b><br />
                 <small>@r.SureDakika dk</small>
@@ -34,7 +34,7 @@
                 }
             </td>
             <td class="text-end">
-                <span class="muhur durum-@r.Durum.ToLower()">@r.Durum.ToUpper()</span>
+                <partial name="_DurumYazisi" model="r.Durum" />
                 @if (r.Durum == "Bekliyor" || r.Durum == "Onaylandi")
                 {
                     <form asp-action="Iptal" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Randevu iptal edilsin mi?')">

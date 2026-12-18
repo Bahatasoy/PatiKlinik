@@ -39,16 +39,16 @@
                         int kalanGun = (a.SonrakiDozTarihi.Value - DateTime.Today).Days;
                         if (kalanGun < 0)
                         {
-                            <span class="muhur gecikti">GECİKTİ</span>
+                            <span class="durum-yazi asi-gecikti">gecikti</span>
                         }
                         else
                         {
-                            <span class="muhur bekliyor">@kalanGun gün kaldı</span>
+                            <span class="durum-yazi asi-yakin">@kalanGun gün kaldı</span>
                         }
                     }
                     else
                     {
-                        <span class="muhur tamam">TAMAM</span>
+                        <span class="durum-yazi asi-tamam">tek doz</span>
                     }
                 </td>
                 <td>

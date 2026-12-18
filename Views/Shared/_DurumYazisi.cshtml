@@ -1,0 +1,11 @@
+@model string
+@{
+    // veritabaninda turkce karakter yok, ekranda duzgun gorunsun
+    string yazi = Model switch
+    {
+        "Onaylandi" => "Onaylandı",
+        "Tamamlandi" => "Tamamlandı",
+        _ => Model
+    };
+}
+<span class="durum-yazi">@yazi</span>

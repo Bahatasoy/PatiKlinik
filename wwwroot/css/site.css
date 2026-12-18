@@ -18,7 +18,7 @@
 }
 
 body {
-  background: radial-gradient(1100px 520px at 75% -10%, rgba(105, 173, 255, 0.07), transparent 70%), var(--zemin);
+  background: var(--zemin);
   font-size: 15px;
   letter-spacing: -0.01em;
   min-height: 100vh;
@@ -35,6 +35,7 @@ h1, h2, h3 {
 }
 
 h2 { margin-bottom: 1.4rem; }
+h3 { font-size: 1.25rem; margin-bottom: 1rem; }
 
 /* ---- ust menu: yuzen, arkasi bulanik kabuk ---- */
 .ust {
@@ -165,7 +166,7 @@ h2 { margin-bottom: 1.4rem; }
 .form-control, .form-select {
   background-color: var(--yuzey-acik);
   border-color: var(--kenar);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .form-control:focus, .form-select:focus {
@@ -190,7 +191,7 @@ h2 { margin-bottom: 1.4rem; }
   letter-spacing: .08em;
 }
 
-.alert { border-radius: 12px; }
+.alert { border-radius: 6px; }
 .alert-success { background: rgba(111, 191, 149, 0.1); border-color: rgba(111, 191, 149, 0.25); color: #a9dcc0; }
 .alert-danger { background: rgba(224, 131, 131, 0.1); border-color: rgba(224, 131, 131, 0.25); color: #f0b4b4; }
 
@@ -211,15 +212,8 @@ h2 { margin-bottom: 1.4rem; }
   padding: 40px 0 56px;
 }
 
-.ust-etiket {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
-  letter-spacing: .14em;
-  color: var(--vurgu);
-}
-
 .giris-yazi h1 {
-  margin: 14px 0 18px;
+  margin: 0 0 18px;
   font-size: clamp(2.4rem, 5vw, 4rem);
   line-height: 1.05;
   letter-spacing: -1.2px;
@@ -241,15 +235,15 @@ h2 { margin-bottom: 1.4rem; }
 .tabela {
   padding: 24px;
   border: 1px solid var(--kenar);
-  border-radius: 18px;
+  border-radius: 10px;
   background: var(--yuzey);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
 .tabela-ad {
-  font-family: "IBM Plex Serif", serif;
-  font-size: 1.5rem;
-  letter-spacing: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  letter-spacing: .18em;
   color: var(--yazi);
   text-align: center;
 }
@@ -346,15 +340,13 @@ h2 { margin-bottom: 1.4rem; }
 }
 
 .isimlik:hover, .dosya:hover .dosya-ic, .pano-notu:hover {
-  transform: translateY(-3px);
-  border-color: rgba(170, 200, 235, 0.3);
+  border-color: rgba(170, 200, 235, 0.32);
 }
 
 .isimlik {
   padding: 20px;
   border: 1px solid var(--kenar);
-  border-top: 2px solid rgba(105, 173, 255, 0.5);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--yuzey-acik);
   color: var(--soluk);
 }
@@ -383,7 +375,7 @@ h2 { margin-bottom: 1.4rem; }
   padding: 6px 16px;
   border: 1px solid var(--kenar);
   border-bottom: none;
-  border-radius: 10px 10px 0 0;
+  border-radius: 8px 8px 0 0;
   background: var(--yuzey);
   font-family: "IBM Plex Serif", serif;
   font-weight: 600;
@@ -393,19 +385,18 @@ h2 { margin-bottom: 1.4rem; }
 .dosya-ic {
   padding: 16px;
   border: 1px solid var(--kenar);
-  border-radius: 0 14px 14px 14px;
+  border-radius: 0 10px 10px 10px;
   background: var(--yuzey);
   color: var(--soluk);
 }
 
-.dosya-uyari { position: absolute; top: 44px; right: 10px; background: var(--yuzey); }
 
 /* ---- asi karnesi ---- */
 .karne {
   max-width: 760px;
   overflow: hidden;
   border: 1px solid var(--kenar);
-  border-radius: 18px;
+  border-radius: 10px;
   background: var(--yuzey);
 }
 
@@ -441,37 +432,42 @@ h2 { margin-bottom: 1.4rem; }
 
 .karne-ekle > input { flex: 1; min-width: 150px; }
 
-/* ---- murekkep muhurleri (asi ve randevu durumu) ---- */
-.muhur {
-  display: inline-block;
-  padding: 2px 9px;
-  border: 1.5px solid;
-  border-radius: 6px;
+/* ---- durumlar: satirin solunda renkli cizgi + baklavali yazi ---- */
+.durum-bekliyor, .asi-yakin { --durum: #d9b26a; }
+.durum-onaylandi, .asi-tamam { --durum: #7fc9a0; }
+.durum-reddedildi, .asi-gecikti { --durum: #e08383; }
+.durum-tamamlandi { --durum: #94a3b8; }
+
+.satir > td:first-child { box-shadow: inset 3px 0 0 var(--durum); padding-left: 14px; }
+
+.durum-yazi {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  transform: rotate(-3deg);
+  font-size: 12px;
+  color: var(--durum);
 }
 
-.gecikti, .durum-reddedildi { color: #e08383; }
-.bekliyor, .durum-bekliyor { color: #d9b26a; }
-.tamam, .durum-onaylandi { color: #7fc9a0; }
-.durum-tamamlandi { color: #94a3b8; }
-
-.muhur-buton {
-  padding: 3px 12px;
-  border: 2px double;
-  border-radius: 8px;
-  background: transparent;
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 600;
-  letter-spacing: .1em;
-  transform: rotate(-3deg);
-  transition: transform .2s ease;
+.durum-yazi::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
 }
 
-.muhur-buton:hover { transform: rotate(0) scale(1.06); }
+/* onay / red ve muayene notu formu */
+.karar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.karar .form-select { width: auto; }
+.karar .form-control { max-width: 260px; }
 
 /* ---- randevu: bos saat sira fisleri ---- */
 .fisler {
@@ -505,7 +501,7 @@ h2 { margin-bottom: 1.4rem; }
   padding: 0 24px 24px;
   overflow: hidden;
   border: 1px solid var(--kenar);
-  border-radius: 18px;
+  border-radius: 10px;
   background: var(--yuzey);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
@@ -532,22 +528,10 @@ h2 { margin-bottom: 1.4rem; }
   position: relative;
   padding: 22px 16px 18px;
   border: 1px solid var(--kenar);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--yuzey-acik);
   color: var(--soluk);
   font-size: 13px;
-}
-
-/* notun ustundeki igne */
-.pano-notu::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(105, 173, 255, 0.6);
 }
 
 .pano-deger {
